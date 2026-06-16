@@ -1,0 +1,17 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">AIBriefHQ app icon</title>
+  <desc id="desc">Blue rounded hexagon app icon with a white briefing chat symbol.</desc>
+  <defs>
+    <linearGradient id="badge" x1="128" y1="82" x2="396" y2="436" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="0.48" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#0F3CBF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#F8FAFC"/>
+  <path d="M223 62.6C243.4 50.8 268.6 50.8 289 62.6L408.8 131.8C429.2 143.6 441.8 165.4 441.8 189V323.4C441.8 347 429.2 368.8 408.8 380.6L289 449.8C268.6 461.6 243.4 461.6 223 449.8L103.2 380.6C82.8 368.8 70.2 347 70.2 323.4V189C70.2 165.4 82.8 143.6 103.2 131.8L223 62.6Z" fill="url(#badge)"/>
+  <path d="M160 224C160 177.6 197.6 140 244 140H286C332.4 140 370 177.6 370 224V244C370 290.4 332.4 328 286 328H232L169.2 371.2C162.4 375.8 153.4 369.8 155 361.6L166.8 303.6C162.4 292.8 160 280.8 160 268V224Z" fill="white"/>
+  <path d="M216 212H308" stroke="#0F3CBF" stroke-width="18" stroke-linecap="round"/>
+  <path d="M216 252H308" stroke="#0F3CBF" stroke-width="18" stroke-linecap="round"/>
+  <path d="M216 292H278" stroke="#0F3CBF" stroke-width="18" stroke-linecap="round"/>
+</svg>

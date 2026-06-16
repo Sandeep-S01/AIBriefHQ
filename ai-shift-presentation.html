@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AI Shift in Software Development</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: rgba(255,255,255,0.03);
+            --border: rgba(255,255,255,0.06);
+            --border-hover: rgba(255,255,255,0.12);
+            --text-primary: #f0f0f5;
+            --text-secondary: rgba(255,255,255,0.55);
+            --text-muted: rgba(255,255,255,0.35);
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-glow: rgba(99,102,241,0.15);
+            --success: #22c55e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ── Slides ── */
+        .slide {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            padding: 60px 80px;
+            position: relative;
+            animation: fadeIn 0.4s ease;
+        }
+        .slide.active { display: flex; flex-direction: column; justify-content: center; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ── Chrome ── */
+        .progress-bar { position: fixed; top: 0; left: 0; height: 2px; background: var(--accent); transition: width 0.35s ease; z-index: 200; }
+        .slide-counter { position: fixed; bottom: 28px; left: 48px; color: var(--text-muted); font-size: 12px; font-weight: 500; letter-spacing: 0.5px; z-index: 100; }
+        .controls { position: fixed; bottom: 24px; right: 48px; display: flex; gap: 8px; z-index: 100; }
+        .controls button {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: all 0.2s;
+        }
+        .controls button:hover { background: rgba(255,255,255,0.06); border-color: var(--border-hover); color: var(--text-primary); }
+        .brand { position: fixed; top: 28px; left: 48px; font-size: 11px; font-weight: 600; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; z-index: 100; }
+
+        /* ── Typography ── */
+        .kicker {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent-light);
+            margin-bottom: 16px;
+        }
+        h1 { font-size: 44px; font-weight: 700; line-height: 1.15; margin-bottom: 16px; letter-spacing: -0.5px; }
+        h1 .accent { color: var(--accent-light); }
+        .lead { font-size: 18px; color: var(--text-secondary); line-height: 1.6; max-width: 640px; }
+
+        /* ── Layout helpers ── */
+        .center { text-align: center; }
+        .center .lead { margin: 0 auto 36px; }
+        .mt-auto { margin-top: auto; }
+        .mt-lg { margin-top: 36px; }
+        .mt-xl { margin-top: 48px; }
+
+        /* ── Stats row ── */
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 48px; }
+        .stat { text-align: center; }
+        .stat-value { font-size: 42px; font-weight: 700; color: var(--accent-light); letter-spacing: -1px; }
+        .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 6px; letter-spacing: 0.3px; }
+
+        /* ── Quote ── */
+        .pullquote {
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            border-left: 2px solid var(--accent);
+            padding-left: 20px;
+            margin: 36px 0;
+            line-height: 1.6;
+        }
+
+        /* ── Comparison grid ── */
+        .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+        .compare-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 28px;
+        }
+        .compare-panel h3 {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .compare-panel ul { list-style: none; }
+        .compare-panel li {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            padding: 7px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+        .compare-panel li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+        }
+        .panel-before h3 { color: var(--danger); }
+        .panel-before li::before { background: var(--danger); opacity: 0.5; }
+        .panel-after h3 { color: var(--success); }
+        .panel-after li::before { background: var(--success); opacity: 0.5; }
+
+        /* ── Card grid ── */
+        .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 28px; }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            transition: border-color 0.2s;
+        }
+        .card:hover { border-color: var(--border-hover); }
+        .card h4 {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--accent-light);
+            margin-bottom: 12px;
+        }
+        .card p, .card li { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; }
+        .card ul { list-style: none; }
+        .card li { padding: 4px 0; padding-left: 14px; position: relative; }
+        .card li::before { content: '—'; position: absolute; left: 0; color: var(--text-muted); font-size: 11px; }
+        .card .meta { margin-top: 10px; font-size: 12px; color: var(--accent-light); font-weight: 500; }
+        .card .code-block {
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            background: rgba(0,0,0,0.4);
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            line-height: 1.5;
+            border: 1px solid var(--border);
+        }
+
+        /* ── Tags ── */
+        .tag {
+            display: inline-block;
+            background: var(--accent-glow);
+            color: var(--accent-light);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            margin: 2px;
+        }
+
+        /* ── Timeline ── */
+        .timeline { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 40px; position: relative; }
+        .timeline::before { content: ''; position: absolute; top: 20px; left: 24px; right: 24px; height: 1px; background: var(--border); }
+        .tl-node { text-align: center; position: relative; z-index: 2; }
+        .tl-dot {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: 2px solid var(--accent);
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-light);
+        }
+        .tl-node h5 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+        .tl-node p { font-size: 11px; color: var(--text-muted); line-height: 1.4; max-width: 120px; margin: 0 auto; }
+
+        /* ── Steps list ── */
+        .steps-list { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+        .step-row {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px 24px;
+        }
+        .step-idx {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background: var(--accent-glow);
+            border: 1px solid rgba(99,102,241,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-light);
+        }
+        .step-content h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+        .step-content p { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+
+        /* ── Role grid ── */
+        .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+        .role-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 28px;
+        }
+        .role-panel h3 { font-size: 15px; font-weight: 600; margin-bottom: 16px; }
+        .role-panel ul { list-style: none; }
+        .role-panel li {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            padding: 5px 0;
+        }
+        .role-panel .em { color: var(--success); font-weight: 500; }
+
+        /* ── CTA slide ── */
+        .cta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+        .cta-item { text-align: center; }
+        .cta-item h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--accent-light); }
+        .cta-item p { font-size: 12px; color: var(--text-muted); }
+
+        /* ── Responsive ── */
+        @media (max-width: 1024px) {
+            .slide { padding: 40px 48px; }
+            h1 { font-size: 34px; }
+            .stats, .cta-grid { grid-template-columns: repeat(2, 1fr); }
+            .compare, .cards, .roles { grid-template-columns: 1fr; }
+            .timeline { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="brand">AI TRANSFORMATION</div>
+<div class="progress-bar" id="progress"></div>
+<div class="slide-counter" id="slideNum"></div>
+
+<!-- ════════════════════════════════════════════ SLIDE 1 — TITLE -->
+<div class="slide active center" data-slide="1">
+    <div class="kicker">Strategic Briefing · 2025</div>
+    <h1>The AI Shift in<br><span class="accent">Software Development</span></h1>
+    <p class="lead">Understanding the transformation of developer and engineering roles in the age of AI — and a practical roadmap for adoption.</p>
+    <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top: 12px;">
+        <span class="tag">AI-Augmented Development</span>
+        <span class="tag">Role Evolution</span>
+        <span class="tag">Adoption Strategy</span>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════ SLIDE 2 — AGENDA -->
+<div class="slide" data-slide="2">
+    <div class="kicker">Overview</div>
+    <h1>Agenda</h1>
+    <div class="mt-lg" style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 700px;">
+        <div style="display:flex; gap:12px; align-items:flex-start; padding: 14px 0; border-bottom: 1px solid var(--border);">
+            <span style="color:var(--accent-light); font-weight:600; font-size:14px; min-width:20px;">01</span>
+            <div><p style="font-size:14px; font-weight:500;">The State of AI in Development</p><p style="font-size:12px; color:var(--text-muted);">Market data and adoption trends</p></div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start; padding: 14px 0; border-bottom: 1px solid var(--border);">
+            <span style="color:var(--accent-light); font-weight:600; font-size:14px; min-width:20px;">02</span>
+            <div><p style="font-size:14px; font-weight:500;">Role Comparison</p><p style="font-size:12px; color:var(--text-muted);">Developer & engineer: before vs. after</p></div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start; padding: 14px 0; border-bottom: 1px solid var(--border);">
+            <span style="color:var(--accent-light); font-weight:600; font-size:14px; min-width:20px;">03</span>
+            <div><p style="font-size:14px; font-weight:500;">Role Transformation</p><p style="font-size:12px; color:var(--text-muted);">How responsibilities are shifting</p></div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start; padding: 14px 0; border-bottom: 1px solid var(--border);">
+            <span style="color:var(--accent-light); font-weight:600; font-size:14px; min-width:20px;">04</span>
+            <div><p style="font-size:14px; font-weight:500;">Adoption Roadmap</p><p style="font-size:12px; color:var(--text-muted);">6-phase journey with actionable steps</p></div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start; padding: 14px 0; border-bottom: 1px solid var(--border);">
+            <span style="color:var(--accent-light); font-weight:600; font-size:14px; min-width:20px;">05</span>
+            <div><p style="font-size:14px; font-weight:500;">Best Practices</p><p style="font-size:12px; color:var(--text-muted);">Guidelines for effective AI integration</p></div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start; padding: 14px 0; border-bottom: 1px solid var(--border);">
+            <span style="color:var(--accent-light); font-weight:600; font-size:14px; min-width:20px;">06</span>
+            <div><p style="font-size:14px; font-weight:500;">Key Takeaways</p><p style="font-size:12px; color:var(--text-muted);">Summary and next steps</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════ SLIDE 3 — STATE OF AI -->
+<div class="slide" data-slide="3">
+    <div class="kicker">Context</div>
+    <h1>The State of AI in Development</h1>
+    <p class="lead">AI coding tools have moved from novelty to necessity in under two years.</p>
+    <div class="stats">
+        <div class="stat"><div class="stat-value">92%</div><div class="stat-label">of developers in the US<br>actively use AI tools</div></div>
+        <div class="stat"><div class="stat-value">40%</div><div class="stat-label">of production code is<br>now AI-generated</div></div>
+        <div class="stat"><div class="stat-value">55%</div><div class="stat-label">average productivity<br>increase reported</div></div>
+        <div class="stat"><div class="stat-value">10×</div><div class="stat-label">faster prototyping<br>cycle speed</div></div>
+    </div>
+    <div class="pullquote mt-xl">"AI won't replace developers. Developers who use AI will replace those who don't."</div>
+</div>
+
+<!-- ════════════════════════════════════════════ SLIDE 4 — DEVELOPER ROLE -->
+<div class="slide" data-slide="4">
+    <div class="kicker">Role Analysis</div>
+    <h1>Developer Role: Before vs. After AI</h1>
+    <div class="compare">
+        <div class="compare-panel panel-before">
+            <h3>Without AI</h3>
+            <ul>
+                <li>Manual boilerplate for every feature</li>
+                <li>Hours debugging via Stack Overflow</li>
+                <li>Tests written manually, line by line</li>
+                <li>Context switching breaks flow state</li>
+                <li>API learning through documentation reading</li>
+                <li>Code reviews are a slow bottleneck</li>
+                <li>60% of time spent writing, 40% thinking</li>
+            </ul>
+        </div>
+        <div class="compare-panel panel-after">
+            <h3>With AI</h3>
+            <ul>
+                <li>Boilerplate generated in seconds</li>
+                <li>AI diagnoses bugs with full context</li>
+                <li>Auto-generated test suites with coverage</li>
+                <li>Flow state preserved — AI handles transitions</li>
+                <li>AI explains and generates API integrations</li>
+                <li>AI pre-screens code and suggests improvements</li>
+                <li>20% writing, 80% thinking and architecting</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════ SLIDE 5 — ENGINEERING ROLE -->
+<div class="slide" data-slide="5">
+    <div class="kicker">Role Analysis</div>
+    <h1>Engineering Role: Before vs. After AI</h1>
+    <div class="compare">
+        <div class="compare-panel panel-before">
+            <h3>Without AI</h3>
+            <ul>
+                <li>Architecture decisions from experience alone</li>
+                <li>Manual code reviews across large PRs</li>
+                <li>Incident troubleshooting by reading logs</li>
+                <li>Runbooks and docs written manually</li>
+                <li>Capacity planning based on intuition</li>
+                <li>Sprint estimation is guesswork</li>
+                <li>Onboarding new hires takes weeks</li>
+            </ul>
+        </div>
+        <div class="compare-panel panel-after">
+            <h3>With AI</h3>
+            <ul>
+                <li>AI simulates architecture trade-offs</li>
+                <li>AI flags risks, patterns, and code smells</li>
+                <li>AI correlates logs and suggests root cause</li>
+                <li>Auto-generated documentation from code</li>
+                <li>Data-driven capacity planning with AI</li>
+                <li>AI decomposes tasks with time estimates</li>
+                <li>AI pair-programs with new hires on day one</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════ SLIDE 6 — ROLE TRANSFORMATION -->
+<div class="slide" data-slide="6">
+    <div class="kicker">Evolution</div>
+    <h1>How Roles Are Changing</h1>
+    <div class="roles">
+        <div class="role-panel">
+            <h3 style="color:var(--accent-light);">For Developers</h3>
+            <ul>
+                <li>From <span class="em">code writer</span> → <span class="em">code reviewer & architect</span></li>
+                <li>From implementation focus → <span class="em">problem decomposition</span></li>
+                <li>From solo debugging → <span class="em">AI-collaborative troubleshooting</span></li>
+                <li>From memorizing syntax → <span class="em">prompt engineering</span></li>
+                <li>From "how to code" → <span class="em">"what to build"</span></li>
+            </ul>
+        </div>
+        <div class="role-panel">
+            <h3 style="color:var(--accent-light);">For Engineering Leads</h3>
+            <ul>
+                <li>From managing tickets → <span class="em">managing AI workflows</span></li>
+                <li>From quality policing → <span class="em">AI-output quality gates</span></li>
+                <li>From hiring for syntax → <span class="em">hiring for systems thinking</span></li>
+                <li>From sprint planning → <span class="em">AI-augmented delivery planning</span></li>
+                <li>From writing docs → <span class="em">curating AI knowledge bases</span></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════ SLIDE 7 — ROADMAP OVERVIEW -->
+<div class="slide" data-slide="7">
+    <div class="kicker">Framework</div>
+    <h1>Adoption Roadmap</h1>
+    <p class="lead">A six-phase journey from AI-curious to AI-native. Each phase builds on the last.</p>
+    <div class="timeline">
+        <div class="tl-node"><div class="tl-dot">1</div><h5>Explore</h5><p>Discover AI coding tools</p></div>
+        <div class="tl-node"><div class="tl-dot">2</div><h5>Integrate</h5><p>Add AI to daily workflow</p></div>
+        <div class="tl-node"><div class="tl-dot">3</div><h5>Accelerate</h5><p>Use AI for complex tasks</p></div>
+        <div class="tl-node"><div class="tl-dot">4</div><h5>Architect</h5><p>Design with AI assistance</p></div>
+        <div class="tl-node"><div class="tl-dot">5</div><h5>Lead</h5><p>Champion team adoption</p></div>
+        <div class="tl-node"><div class="tl-dot">6</div><h5>Innovate</h5><p>Build AI-native products</p></div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════ SLIDE 8 — PHASE 1: EXPLORE -->
+<div class="slide" data-slide="8">
+    <div class="kicker">Phase 1</div>
+    <h1>Explore</h1>
+    <p class="lead">Get comfortable with AI tools — no commitment, just curiosity.</p>
+    <div class="cards">
+        <div class="card">
+            <h4>Actions</h4>
+            <ul>
+                <li>Try GitHub Copilot or Cursor free tier</li>
+                <li>Use ChatGPT to explain unfamiliar code</li>
+                <li>Generate boilerplate with AI assistants</li>
+                <li>Experiment with AI-driven code reviews</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>Objective</h4>
+            <p>Understand what AI can and cannot do. Build familiarity without changing your existing workflow.</p>
+            <p class="meta">Time investment: 2–3 hours/week</p>
+        </div>
+        <div class="card">
+            <h4>Tools to Try</h4>
+            <div style="margin-top:4px;">
+                <span class="tag">GitHub Copilot</span>
+                <span class="tag">Cursor</span>
+                <span class="tag">ChatGPT</span>
+                <span class="tag">Claude</span>
+                <span class="tag">Tabnine</span>
+            </div>
+        </div>
+        <div class="card">
+            <h4>Starter Prompt</h4>
+            <div class="code-block">"Explain this function line by line and<br>suggest improvements for readability."</div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════ SLIDE 9 — PHASE 2: INTEGRATE -->
+<div class="slide" data-slide="9">
+    <div class="kicker">Phase 2</div>
+    <h1>Integrate</h1>
+    <p class="lead">Make AI a standard part of your development toolkit.</p>
+    <div class="cards">
+        <div class="card">
+            <h4>Daily Workflow</h4>
+            <ul>
+                <li>Use Copilot for 80% of boilerplate generation</li>
+                <li>AI-assisted debugging as first step</li>
+                <li>Generate unit tests before writing implementation</li>
+                <li>Use AI to draft code review comments</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>Objective</h4>
+            <p>AI becomes invisible — it is simply how you code. Target: reduce routine work by 40%.</p>
+            <p class="meta">Time investment: 1–2 hours/week learning</p>
+        </div>
+        <div class="card">
+            <h4>Workflows to Master</h4>
+            <ul>
+                <li>Intelligent code completion and generation</li>
+                <li>Natural language to code translation</li>
+                <li>Automated refactoring suggestions</li>
+                <li>Documentation generation from context</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>Starter Prompt</h4>
+            <div class="code-block">"Write unit tests for this function covering<br>edge cases: empty input, null values, and<br>large datasets."</div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════ SLIDE 10 — PHASE 3: ACCELERATE -->
+<div class="slide" data-slide="10">
+    <div class="kicker">Phase 3</div>
+    <h1>Accelerate</h1>
+    <p class="lead">Use AI for complex, high-value development tasks.</p>
+    <div class="cards">
+        <div class="card">
+            <h4>Advanced Use Cases</h4>
+            <ul>
+                <li>AI-assisted architecture decision-making</li>
+                <li>Generate complex algorithms from specifications</li>
+                <li>Performance optimization recommendations</li>
+                <li>Cross-language and cross-framework translation</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>Objective</h4>
+            <p>Tackle projects previously considered too complex. Ship features 2–3x faster.</p>
+            <p class="meta">Time investment: 30 min/week learning</p>
+        </div>
+        <div class="card">
+            <h4>Techniques</h4>
+            <ul>
+                <li>Chain-of-thought prompting</li>
+                <li>Multi-turn AI conversations for depth</li>
+                <li>Context-rich prompts with codebase references</li>
+                <li>AI-driven research and rapid prototyping</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>Starter Prompt</h4>
+            <div class="code-block">"Design a caching layer for this API. Compare<br>Redis vs. in-memory, TTL strategies, and<br>invalidation patterns. Give trade-offs."</div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════ SLIDE 11 — PHASE 4: ARCHITECT -->
+<div class="slide" data-slide="11">
+    <div class="kicker">Phase 4</div>
+    <h1>Architect</h1>
+    <p class="lead">Use AI as a thought partner for system design.</p>
+    <div class="cards">
+        <div class="card">
+            <h4>Architecture Activities</h4>
+            <ul>
+                <li>AI-simulated load and stress testing scenarios</li>
+                <li>Design pattern recommendations by context</li>
+                <li>Security vulnerability analysis and remediation</li>
+                <li>Technical debt identification and prioritization</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>Objective</h4>
+            <p>Make better architectural decisions by leveraging AI's pattern recognition across millions of codebases.</p>
+        </div>
+        <div class="card">
+            <h4>Guidelines</h4>
+            <ul>
+                <li>Always validate AI architecture suggestions</li>
+                <li>Use AI to explore "what if" scenarios</li>
+                <li>Let AI generate architecture decision records</li>
+                <li>AI complements experience — it does not replace it</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>Starter Prompt</h4>
+            <div class="code-block">"Compare microservices vs. modular monolith<br>for: 50k daily users, team of 3, fast iteration<br>needed. List trade-offs and recommendations."</div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════ SLIDE 12 — PHASE 5: LEAD -->
+<div class="slide" data-slide="12">
+    <div class="kicker">Phase 5</div>
+    <h1>Lead</h1>
+    <p class="lead">Champion AI adoption in your team or organization.</p>
+    <div class="cards">
+        <div class="card">
+            <h4>Leadership Actions</h4>
+            <ul>
+                <li>Establish AI coding guidelines and standards</li>
+                <li>Create and maintain team prompt libraries</li>
+                <li>Set up AI code review quality gates</li>
+                <li>Train teammates on effective AI practices</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>Objective</h4>
+            <p>Amplify team productivity. Build an AI-augmented engineering culture that scales.</p>
+        </div>
+        <div class="card">
+            <h4>Team Enablement</h4>
+            <ul>
+                <li>Share successful prompts and workflows</li>
+                <li>Define when AI should and should not be used</li>
+                <li>Measure AI impact on delivery metrics</li>
+                <li>Mentor junior developers on AI integration</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>Starter Prompt</h4>
+            <div class="code-block">"Review this PR for security issues,<br>performance problems, and style violations.<br>Suggest fixes with code examples."</div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════ SLIDE 13 — PHASE 6: INNOVATE -->
+<div class="slide" data-slide="13">
+    <div class="kicker">Phase 6</div>
+    <h1>Innovate</h1>
+    <p class="lead">Build AI-native products and push the boundaries of what is possible.</p>
+    <div class="cards">
+        <div class="card">
+            <h4>Innovation Frontiers</h4>
+            <ul>
+                <li>Build AI-powered features into products</li>
+                <li>Create custom AI coding agents</li>
+                <li>Develop AI-specific tooling for your stack</li>
+                <li>Explore AI for CI/CD pipeline automation</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>Objective</h4>
+            <p>Become an AI-first engineer. Create value that was not possible before the advent of AI coding tools.</p>
+        </div>
+        <div class="card">
+            <h4>Emerging Capabilities</h4>
+            <ul>
+                <li>Multi-agent AI development workflows</li>
+                <li>AI-generated infrastructure as code</li>
+                <li>Autonomous testing and deployment pipelines</li>
+                <li>AI-driven codebase migration assistants</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>Starter Prompt</h4>
+            <div class="code-block">"Design an AI agent that monitors API logs,<br>detects anomalies, and auto-creates Jira<br>tickets with root cause analysis."</div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════ SLIDE 14 — BEST PRACTICES -->
+<div class="slide" data-slide="14">
+    <div class="kicker">Guidelines</div>
+    <h1>Best Practices</h1>
+    <p class="lead">Principles for effective and responsible AI-assisted development.</p>
+    <div class="steps-list">
+        <div class="step-row">
+            <div class="step-idx">01</div>
+            <div class="step-content">
+                <h4>Always Review AI Output</h4>
+                <p>AI generates code — you validate it. Never blindly accept. Understand every line before it goes into production.</p>
+            </div>
+        </div>
+        <div class="step-row">
+            <div class="step-idx">02</div>
+            <div class="step-content">
+                <h4>Provide Rich Context</h4>
+                <p>Better context produces better output. Include file paths, error messages, constraints, and business goals in your prompts.</p>
+            </div>
+        </div>
+        <div class="step-row">
+            <div class="step-idx">03</div>
+            <div class="step-content">
+                <h4>Maintain Strong Fundamentals</h4>
+                <p>AI amplifies existing skill — it does not replace it. Strong computer science fundamentals make you significantly more effective with AI.</p>
+            </div>
+        </div>
+        <div class="step-row">
+            <div class="step-idx">04</div>
+            <div class="step-content">
+                <h4>Build a Prompt Library</h4>
+                <p>Save and curate prompts that work. Build team knowledge bases. Reusable prompts ensure consistent quality across the team.</p>
+            </div>
+        </div>
+        <div class="step-row">
+            <div class="step-idx">05</div>
+            <div class="step-content">
+                <h4>Balance Speed with Security</h4>
+                <p>AI moves fast — security cannot be an afterthought. Run security scans on AI-generated code and enforce review standards.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════ SLIDE 15 — KEY TAKEAWAYS -->
+<div class="slide center" data-slide="15">
+    <div class="kicker">Summary</div>
+    <h1>Key Takeaways</h1>
+    <p class="lead">AI is not replacing developers — it is evolving the role. The developers who thrive will be those who learn to collaborate with AI, not compete against it.</p>
+    <div class="cta-grid">
+        <div class="cta-item">
+            <h4>Start Small</h4>
+            <p>Try one AI tool this week</p>
+        </div>
+        <div class="cta-item">
+            <h4>Stay Curious</h4>
+            <p>Experiment a little every day</p>
+        </div>
+        <div class="cta-item">
+            <h4>Keep Learning</h4>
+            <p>Fundamentals still matter</p>
+        </div>
+        <div class="cta-item">
+            <h4>Share Knowledge</h4>
+            <p>Lift your team up with you</p>
+        </div>
+    </div>
+    <div class="pullquote mt-xl" style="max-width:560px; margin-left:auto; margin-right:auto; text-align:left;">
+        The best time to start using AI was yesterday.<br>The second best time is now.
+    </div>
+</div>
+
+<!-- ── Controls ── -->
+<div class="controls">
+    <button onclick="go(-1)">← Prev</button>
+    <button onclick="go(1)">Next →</button>
+</div>
+
+<script>
+    let cur = 1;
+    const total = 15;
+    const $ = s => document.querySelector(s);
+    const $$ = s => document.querySelectorAll(s);
+
+    function show(n) {
+        $$('.slide').forEach(s => s.classList.remove('active'));
+        $(`[data-slide="${n}"]`).classList.add('active');
+        $('#progress').style.width = `${(n / total) * 100}%`;
+        $('#slideNum').textContent = `${String(n).padStart(2,'0')} / ${total}`;
+    }
+
+    function go(d) { cur = Math.max(1, Math.min(total, cur + d)); show(cur); }
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+        if (e.key === 'Home') { e.preventDefault(); cur = 1; show(cur); }
+        if (e.key === 'End') { e.preventDefault(); cur = total; show(cur); }
+    });
+
+    show(1);
+</script>
+</body>
+</html>

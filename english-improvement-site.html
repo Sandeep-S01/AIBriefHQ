@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1-Week English Improvement - Professional Engineering Context</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            border-bottom: 1px solid #e9ecef;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .toc {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .toc a {
+            padding: 8px 16px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 20px;
+            border: 1px solid #667eea;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .toc a:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        main {
+            padding: 40px;
+        }
+        
+        section {
+            margin-bottom: 60px;
+            scroll-margin-top: 100px;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+        }
+        
+        .day-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #667eea;
+        }
+        
+        .day-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .day-number {
+            background: #667eea;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+        
+        .day-title {
+            font-size: 1.8rem;
+            color: #667eea;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .vocab-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+            transition: transform 0.3s ease;
+        }
+        
+        .vocab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .vocab-term {
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+        
+        .vocab-category {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .category-title {
+            font-weight: bold;
+            color: #0a4a5e;
+            margin-bottom: 10px;
+        }
+        
+        .practice-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .practice-title {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .checklist li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .checklist li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .success-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .metric-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            header {
+                padding: 40px 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            main {
+                padding: 20px;
+            }
+            
+            .toc {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .vocab-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>1-WEEK ENGLISH IMPROVEMENT</h1>
+            <div class="subtitle">Professional Engineering Context - From Basic to Advanced</div>
+        </header>
+        
+        <nav>
+            <div class="toc">
+                <a href="#overview">Overview</a>
+                <a href="#day1">Day 1</a>
+                <a href="#day2">Day 2</a>
+                <a href="#day3">Day 3</a>
+                <a href="#day4">Day 4</a>
+                <a href="#day5">Day 5</a>
+                <a href="#day6">Day 6</a>
+                <a href="#day7">Day 7</a>
+                <a href="#metrics">Success Metrics</a>
+                <a href="#resources">Resources</a>
+            </div>
+        </nav>
+        
+        <main>
+            <section id="overview">
+                <h2>Week Overview</h2>
+                <p><strong>Goal:</strong> Master professional English for daily engineering work in 7 days</p>
+                <p><strong>Focus:</strong> Speaking practice + Vocabulary building</p>
+                <p><strong>Context:</strong> General professional + Technical (Senior Developer Level)</p>
+                
+                <div class="day-section">
+                    <h3>Learning Structure</h3>
+                    <div class="vocab-grid">
+                        <div class="vocab-card">
+                            <div class="vocab-term">Day 1</div>
+                            <p>Greetings & Basic Professional Interactions</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Day 2</div>
+                            <p>Daily Use Words & Basic Conversation</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Day 3</div>
+                            <p>Words Meaning & Context Understanding</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Day 4</div>
+                            <p>Normal Conversation Words & Expressions</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Day 5</div>
+                            <p>Technical Vocabulary for Senior Developers</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Day 6</div>
+                            <p>Senior Level Technical English</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Day 7</div>
+                            <p>Integration & Practice</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="day1">
+                <div class="day-section">
+                    <div class="day-header">
+                        <div class="day-number">1</div>
+                        <div class="day-title">Day 1: Greetings & Professional Interactions</div>
+                    </div>
+                    
+                    <h3>Formal Greetings</h3>
+                    <div class="vocab-grid">
+                        <div class="vocab-card"><p>Good morning/afternoon/evening</p></div>
+                        <div class="vocab-card"><p>How are you doing today?</p></div>
+                        <div class="vocab-card"><p>Nice to meet you</p></div>
+                        <div class="vocab-card"><p>It's a pleasure to work with you</p></div>
+                        <div class="vocab-card"><p>Thank you very much</p></div>
+                        <div class="vocab-card"><p>You're welcome</p></div>
+                        <div class="vocab-card"><p>Have a great day</p></div>
+                    </div>
+                    
+                    <h3>Professional Introductions</h3>
+                    <div class="vocab-card"><p><strong>Example:</strong> "Good morning, I'm [Name], [Position]</p>
+                    </div>
+                    <div class="vocab-card"><p><strong>Example:</strong> "Looking forward to working with the team</p>
+                    </div>
+                    
+                    <div class="practice-box">
+                        <div class="practice-title">Daily Practice</div>
+                        <ul class="checklist">
+                            <li>Greet colleagues 3 times daily</li>
+                            <li>Practice introductions with different formality levels</li>
+                            <li>Role-play meeting scenarios</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="day2">
+                <div class="day-section">
+                    <div class="day-header">
+                        <div class="day-number">2</div>
+                        <div class="day-title">Day 2: Daily Use Words & Basic Conversation</div>
+                    </div>
+                    
+                    <h3>Essential Daily Vocabulary</h3>
+                    
+                    <div class="vocab-category">
+                        <div class="category-title">Time-related</div>
+                        <div class="vocab-grid">
+                            <div class="vocab-card"><p>Currently</p></div>
+                            <div class="vocab-card"><p>Recently</p></div>
+                            <div class="vocab-card"><p>By the end of</p></div>
+                            <div class="vocab-card"><p>Approximately</p></div>
+                            <div class="vocab-card"><p>Immediately</p></div>
+                            <div class="vocab-card"><p>Presently</p></div>
+                        </div>
+                    </div>
+                    
+                    <div class="vocab-category">
+                        <div class="category-title">Work-related</div>
+                        <div class="vocab-grid">
+                            <div class="vocab-card"><p>Deadline</p></div>
+                            <div class="vocab-card"><p>Priority</p></div>
+                            <div class="vocab-card"><p>Progress</p></div>
+                            <div class="vocab-card"><p>Meeting</p></div>
+                            <div class="vocab-card"><p>Project</p></div>
+                            <div class="vocab-card"><p>Deliverable</p></div>
+                        </div>
+                    </div>
+                    
+                    <div class="vocab-category">
+                        <div class="category-title">Situation-related</div>
+                        <div class="vocab-grid">
+                            <div class="vocab-card"><p>Unfortunately</p></div>
+                            <div class="vocab-card"><p>Fortunately</p></div>
+                            <div class="vocab-card"><p>Actually</p></div>
+                            <div class="vocab-card"><p>Basically</p></div>
+                            <div class="vocab-card"><p>Essentially</p></div>
+                            <div class="vocab-card"><p>Regarding</p></div>
+                        </div>
+                    </div>
+                    
+                    <h3>Normal Conversation Patterns</h3>
+                    <div class="vocab-grid">
+                        <div class="vocab-card"><p>"Can you explain that again?" (polite)</p></div>
+                        <div class="vocab-card"><p>"I'm not sure about that" (humble)</p></div>
+                        <div class="vocab-card"><p>"Let me think about that" (considering)</p></div>
+                        <div class="vocab-card"><p>"That's a good point" (agreement)</p></div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="day3">
+                <div class="day-section">
+                    <div class="day-header">
+                        <div class="day-number">3</div>
+                        <div class="day-title">Day 3: Words Meaning & Context Understanding</div>
+                    </div>
+                    
+                    <h3>Advanced Word Meanings</h3>
+                    <div class="vocab-grid">
+                        <div class="vocab-card">
+                            <div class="vocab-term">Meeting</div>
+                            <p><strong>(noun)</strong> gathering vs. <strong>(verb)</strong> to try to arrange</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Work</div>
+                            <p><strong>(noun)</strong> job vs. <strong>(verb)</strong> to operate</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Time</div>
+                            <p><strong>(noun)</strong> hours vs. <strong>(verb)</strong> to schedule</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Communication</div>
+                            <p><strong>(noun)</strong> exchange vs. <strong>(verb)</strong> to inform</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Context Clues Practice</h3>
+                    <div class="vocab-category">
+                        <div class="category-title">Technical Context</div>
+                        <p><em>"The system is currently undergoing maintenance</em></p>
+                    </div>
+                    <div class="vocab-category">
+                        <div class="category-title">Formal Context</div>
+                        <p><em>"I would appreciate your feedback on this proposal</em></p>
+                    </div>
+                    <div class="vocab-category">
+                        <div class="category-title">Casual Context</div>
+                        <p><em>"Can we discuss this later</em></p>
+                    </div>
+                    
+                    <div class="practice-box">
+                        <div class="practice-title">Practice Exercise</div>
+                        <ul class="checklist">
+                            <li>Read 2 professional articles daily</li>
+                            <li>Identify 5 new words and their contexts</li>
+                            <li>Use each word in a sentence</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="day4">
+                <div class="day-section">
+                    <div class="day-header">
+                        <div class="day-number">4</div>
+                        <div class="day-title">Day 4: Normal Conversation Words & Expressions</div>
+                    </div>
+                    
+                    <h3>Professional Conversation Phrases</h3>
+                    
+                    <div class="vocab-category">
+                        <div class="category-title">Starting conversations</div>
+                        <div class="vocab-grid">
+                            <div class="vocab-card"><p><strong>Speaking of [topic]</strong>, have you heard about...?</p></div>
+                            <div class="vocab-card"><p><strong>I was wondering</strong> if you could help with...</p></div>
+                            <div class="vocab-card"><p><strong>Do you have any suggestions</strong> for...</p></div>
+                        </div>
+                    </div>
+                    
+                    <div class="vocab-category">
+                        <div class="category-title">Changing topics</div>
+                        <div class="vocab-grid">
+                            <div class="vocab-card"><p><strong>On a different note...</strong></p></div>
+                            <div class="vocab-card"><p><strong>Getting back to our discussion</strong> about...</p></div>
+                            <div class="vocab-card"><p><strong>Let's move on to the next item</strong></p></div>
+                        </div>
+                    </div>
+                    
+                    <div class="vocab-category">
+                        <div class="category-title">Showing interest</div>
+                        <div class="vocab-grid">
+                            <div class="vocab-card"><p><strong>That's very interesting</strong></p></div>
+                            <div class="vocab-card"><p><strong>I'd like to hear more about that</strong></p></div>
+                            <div class="vocab-card"><p><strong>What are your thoughts on this</strong>?</p></div>
+                        </div>
+                    </div>
+                    
+                    <div class="vocab-category">
+                        <div class="category-title">Polite disagreement</div>
+                        <div class="vocab-grid">
+                            <div class="vocab-card"><p><strong>That's a valid point, but...</strong></p></div>
+                            <div class="vocab-card"><p><strong>I understand your perspective, however...</strong></p></div>
+                            <div class="vocab-card"><p><strong>That's interesting, but I think...</strong></p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="day5">
+                <div class="day-section">
+                    <div class="day-header">
+                        <div class="day-number">5</div>
+                        <div class="day-title">Day 5: Technical Vocabulary for Senior Developers</div>
+                    </div>
+                    
+                    <h3>Architecture & Design Patterns</h3>
+                    <div class="vocab-grid">
+                        <div class="vocab-card">
+                            <div class="vocab-term">Scalability</div>
+                            <p>ability to handle increased load</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Modularity</div>
+                            <p>separation of concerns</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Maintainability</div>
+                            <p>ease of code updates</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Performance</div>
+                            <p>speed and efficiency metrics</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Reliability</div>
+                            <p>uptime and error handling</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Development Lifecycle Terms</h3>
+                    <div class="vocab-grid">
+                        <div class="vocab-card">
+                            <div class="vocab-term">Sprint planning</div>
+                            <p>planning work for 2-week iterations</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Code review</div>
+                            <p>evaluating and improving code quality</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Technical debt</div>
+                            <p>accumulated refactoring needs</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Deployment</div>
+                            <p>releasing to production</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Monitoring</div>
+                            <p>tracking system performance</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Senior Developer Communication</h3>
+                    <div class="vocab-grid">
+                        <div class="vocab-card">
+                            <p><em>"We need to refactor this module for better maintainability</em></p>
+                        </div>
+                        <div class="vocab-card">
+                            <p><em>"Let's discuss the scalability implications</em></p>
+                        </div>
+                        <div class="vocab-card">
+                            <p><em>"The system has high technical debt that needs addressing</em></p>
+                        </div>
+                        <div class="vocab-card">
+                            <p><em>"We should implement proper error handling for reliability</em></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="day6">
+                <div class="day-section">
+                    <div class="day-header">
+                        <div class="day-number">6</div>
+                        <div class="day-title">Day 6: Senior Level Technical English</div>
+                    </div>
+                    
+                    <h3>Leadership & Management Vocabulary</h3>
+                    <div class="vocab-grid">
+                        <div class="vocab-card">
+                            <div class="vocab-term">Stakeholder</div>
+                            <p>anyone with interest in the project</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Resource allocation</div>
+                            <p>distributing team time/budget</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Risk assessment</div>
+                            <p>identifying potential problems</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Quality assurance</div>
+                            <p>ensuring standards are met</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Performance metrics</div>
+                            <p>measuring success</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Advanced Project Management</h3>
+                    <div class="vocab-grid">
+                        <div class="vocab-card">
+                            <div class="vocab-term">Sprint retrospective</div>
+                            <p>reviewing what went well/what didn't</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">User story</div>
+                            <p>describing feature from user perspective</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Technical specification</div>
+                            <p>detailed requirements document</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Documentation</div>
+                            <p>maintaining records and knowledge</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Professional Email Templates</h3>
+                    <div class="vocab-category">
+                        <div class="category-title">Requesting clarification</div>
+                        <p><em>"Could you please clarify...</em></p>
+                    </div>
+                    <div class="vocab-category">
+                        <div class="category-title">Providing feedback</div>
+                        <p><em>"I suggest we consider...</em></p>
+                    </div>
+                    <div class="vocab-category">
+                        <div class="category-title">Reporting issues</div>
+                        <p><em>"I've identified a potential problem with...</em></p>
+                    </div>
+                    <div class="vocab-category">
+                        <div class="category-title">Announcing decisions</div>
+                        <p><em>"I've decided to implement...</em></p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="day7">
+                <div class="day-section">
+                    <div class="day-header">
+                        <div class="day-number">7</div>
+                        <div class="day-title">Day 7: Integration & Practice</div>
+                    </div>
+                    
+                    <h3>Mixed Scenarios Practice</h3>
+                    
+                    <div class="vocab-category">
+                        <div class="category-title">Morning Session</div>
+                        <div class="vocab-grid">
+                            <div class="vocab-card"><p>Formal meeting with senior staff</p></div>
+                            <div class="vocab-card"><p>Technical presentation preparation</p></div>
+                            <div class="vocab-card"><p>Email writing practice</p></div>
+                        </div>
+                    </div>
+                    
+                    <div class="vocab-category">
+                        <div class="category-title">Afternoon Session</div>
+                        <div class="vocab-grid">
+                            <div class="vocab-card"><p>Team collaboration exercise</p></div>
+                            <div class="vocab-card"><p>Code review participation</p></div>
+                            <div class="vocab-card"><p>Problem-solving discussion</p></div>
+                        </div>
+                    </div>
+                    
+                    <h3>Weekly Goals Checklist</h3>
+                    <ul class="checklist">
+                        <li>Greet colleagues professionally 3+ times daily</li>
+                        <li>Use 5 new vocabulary words daily</li>
+                        <li>Participate in 2 technical discussions</li>
+                        <li>Write 1 professional email</li>
+                        <li>Practice pronunciation of new words</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="metrics">
+                <h2>Success Metrics</h2>
+                
+                <h3>By Week's End You Should Be Able To:</h3>
+                <div class="success-metrics">
+                    <div class="metric-card">
+                        <div class="metric-title">✅ Professional Greetings</div>
+                        <p>Introduce yourself confidently in professional settings</p>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">✅ Technical Communication</div>
+                        <p>Discuss technical topics using appropriate terminology</p>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">✅ Email Proficiency</div>
+                        <p>Understand and respond to professional emails</p>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">✅ Meeting Participation</div>
+                        <p>Participate in team meetings and technical discussions</p>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">✅ Clear Expression</div>
+                        <p>Express ideas clearly and professionally</p>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">✅ Daily Practice</div>
+                        <p>Maintain consistent learning routine</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="resources">
+                <h2>Resources & Next Steps</h2>
+                
+                <div class="day-section">
+                    <h3>Practice Resources</h3>
+                    <ul class="checklist">
+                        <li>Continue daily practice consistently</li>
+                        <li>Join professional English-speaking communities</li>
+                        <li>Find a language exchange partner in tech</li>
+                        <li>Watch technical talks and presentations</li>
+                        <li>Read professional engineering articles</li>
+                        <li>Practice with native English speakers</li>
+                        <li>Record and improve pronunciation</li>
+                        <li>Join tech meetups and conferences</li>
+                    </ul>
+                </div>
+                
+                <div class="day-section">
+                    <h3>Long-term Goals</h3>
+                    <div class="vocab-grid">
+                        <div class="vocab-card">
+                            <div class="vocab-term">Speaking Confidence</div>
+                            <p>Speak confidently in international teams</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Technical Presentations</div>
+                            <p>Present technical concepts clearly</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Documentation</div>
+                            <p>Write professional documentation effectively</p>
+                        </div>
+                        <div class="vocab-card">
+                            <div class="vocab-term">Leadership Communication</div>
+                            <p>Negotiate and lead discussions professionally</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <h3>Key Takeaways</h3>
+            <p>Consistency is more important than intensity | Context-based learning improves retention | Speaking practice is essential for fluency | Technical vocabulary builds confidence | Professional communication opens doors</p>
+            <p style="margin-top: 20px; opacity: 0.8;">&copy; 2024 1-Week English Improvement Program</p>
+        </footer>
+    </div>
+</body>
+</html>
