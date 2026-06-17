@@ -5,6 +5,7 @@ import { compareLandingPages, compareMultipleLandingPages } from "@/src/lib/land
 import { fetchLandingPageText, validateLandingPageUrl } from "@/src/lib/landing-analyzer/extractor";
 import { saveLandingAnalysis } from "@/src/lib/landing-analyzer/store";
 import { buildVisualFindings, captureLandingScreenshot, shouldCaptureScreenshot } from "@/src/lib/landing-analyzer/visual";
+import { recordTelemetryEvent } from "@/src/lib/telemetry/events";
 
 function hasEnoughPastedContent(content: string) {
   return content.replace(/\s+/g, " ").trim().length >= 80;
@@ -103,6 +104,17 @@ export async function POST(request: Request) {
     }
 
     await saveLandingAnalysis(analysis);
+    await recordTelemetryEvent({
+      name: "landing_analysis_created",
+      route: "/api/landing/analyze",
+      properties: {
+        reportId: analysis.id,
+        inputSource,
+        mode: analysis.analysisMode,
+        competitorCount: competitors.length,
+        hasScreenshot: Boolean(analysis.screenshot),
+      },
+    });
     return NextResponse.json({ analysis });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unable to analyze this landing page.";

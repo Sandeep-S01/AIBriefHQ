@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { recordCronRun } from "@/src/lib/ai-intelligence/cron-log";
 import { runDailyUpdate } from "@/src/lib/ai-intelligence/pipeline";
 
 export async function POST(request: Request) {
@@ -14,14 +15,39 @@ export async function POST(request: Request) {
     }
   }
 
-  const digest = await runDailyUpdate();
-  return NextResponse.json({
-    date: digest.date,
-    generatedAt: digest.generatedAt,
-    signalsReviewed: digest.metrics.find((metric) => metric.label === "Signals reviewed")?.value,
-    trendsCreated: digest.trends.length,
-    promptTipsCreated: digest.promptTips.length,
-    toolsCreated: digest.tools.length,
-    keywordsCreated: digest.keywords.length,
-  });
+  const startedAt = new Date().toISOString();
+
+  try {
+    const digest = await runDailyUpdate();
+    const response = {
+      date: digest.date,
+      generatedAt: digest.generatedAt,
+      signalsReviewed: digest.metrics.find((metric) => metric.label === "Signals reviewed")?.value,
+      trendsCreated: digest.trends.length,
+      promptTipsCreated: digest.promptTips.length,
+      toolsCreated: digest.tools.length,
+      keywordsCreated: digest.keywords.length,
+    };
+
+    await recordCronRun({
+      job: "manual-update",
+      status: "success",
+      startedAt,
+      finishedAt: new Date().toISOString(),
+      detail: response,
+    });
+
+    return NextResponse.json(response);
+  } catch (error) {
+    await recordCronRun({
+      job: "manual-update",
+      status: "failed",
+      startedAt,
+      finishedAt: new Date().toISOString(),
+      detail: {
+        message: error instanceof Error ? error.message : "Unknown manual update error",
+      },
+    });
+    throw error;
+  }
 }

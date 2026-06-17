@@ -2,12 +2,14 @@
 
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
+import { trackProductEvent } from "@/src/lib/telemetry/client";
 
 export default function CopyPromptButton({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
 
   async function copyValue() {
     await navigator.clipboard.writeText(value);
+    trackProductEvent("prompt_copied");
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1400);
   }

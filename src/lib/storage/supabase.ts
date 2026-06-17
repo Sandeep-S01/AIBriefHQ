@@ -121,3 +121,84 @@ export async function listSupabaseLandingAnalyses(limit?: number) {
   );
   return rows.map((row) => row.analysis);
 }
+
+export async function writeSupabaseCronRun(run: {
+  job: string;
+  status: string;
+  startedAt: string;
+  finishedAt?: string;
+  detail: Record<string, unknown>;
+}) {
+  await supabaseRequest("cron_runs", {
+    method: "POST",
+    body: JSON.stringify({
+      job: run.job,
+      status: run.status,
+      started_at: run.startedAt,
+      finished_at: run.finishedAt,
+      detail: run.detail,
+    }),
+  });
+}
+
+export async function readLatestSupabaseCronRun(job: string) {
+  const rows = await supabaseRequest<
+    Array<{
+      job: string;
+      status: "success" | "failed";
+      started_at: string;
+      finished_at?: string;
+      detail: Record<string, unknown>;
+    }>
+  >(`cron_runs?job=eq.${encodeURIComponent(job)}&select=job,status,started_at,finished_at,detail&order=started_at.desc&limit=1`);
+
+  const row = rows[0];
+  return row
+    ? {
+        job: row.job,
+        status: row.status,
+        startedAt: row.started_at,
+        finishedAt: row.finished_at,
+        detail: row.detail,
+      }
+    : null;
+}
+
+export async function writeSupabaseTelemetryEvent(event: {
+  id: string;
+  name: string;
+  route?: string;
+  createdAt: string;
+  properties: Record<string, string | number | boolean>;
+}) {
+  await supabaseRequest("telemetry_events", {
+    method: "POST",
+    body: JSON.stringify({
+      id: event.id,
+      name: event.name,
+      route: event.route,
+      created_at: event.createdAt,
+      properties: event.properties,
+    }),
+  });
+}
+
+export async function readRecentSupabaseTelemetryEvents(limit = 50) {
+  const rows = await supabaseRequest<
+    Array<{
+      id: string;
+      name: string;
+      route?: string;
+      created_at: string;
+      properties: Record<string, string | number | boolean>;
+    }>
+  >(`telemetry_events?select=id,name,route,created_at,properties&order=created_at.desc&limit=${limit}`);
+
+  return rows.map((row) => ({
+    id: row.id,
+    name: row.name,
+    route: row.route,
+    createdAt: row.created_at,
+    properties: row.properties,
+  }));
+}

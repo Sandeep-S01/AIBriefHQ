@@ -30,6 +30,16 @@ create table if not exists public.cron_runs (
   detail jsonb not null default '{}'::jsonb
 );
 
+create table if not exists public.telemetry_events (
+  id uuid primary key,
+  name text not null,
+  route text,
+  created_at timestamptz not null default now(),
+  properties jsonb not null default '{}'::jsonb
+);
+
 create index if not exists daily_digests_generated_at_idx on public.daily_digests (generated_at desc);
 create index if not exists landing_analyses_created_at_idx on public.landing_analyses (created_at desc);
 create index if not exists cron_runs_started_at_idx on public.cron_runs (started_at desc);
+create index if not exists telemetry_events_created_at_idx on public.telemetry_events (created_at desc);
+create index if not exists telemetry_events_name_idx on public.telemetry_events (name);

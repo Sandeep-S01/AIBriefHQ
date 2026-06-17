@@ -46,6 +46,11 @@ The pipeline currently fetches:
 - arXiv cs.AI RSS
 - arXiv cs.CL RSS
 
+Optional gated sources:
+
+- Reddit `/r/OpenAI` public JSON feed with `ENABLE_REDDIT_SOURCE=true`
+- OpenAI and Anthropic prompt/docs pages with `ENABLE_DOCS_SOURCE=true`
+
 Generated data is stored locally in:
 
 ```text
@@ -69,6 +74,8 @@ ADMIN_TOKEN=admin-review-token
 DAILY_UPDATE_HOUR=8
 DAILY_UPDATE_MINUTE=0
 ENABLE_SCREENSHOT_ANALYSIS=true
+ENABLE_REDDIT_SOURCE=false
+ENABLE_DOCS_SOURCE=false
 AIBRIEFHQ_STORAGE=filesystem
 SUPABASE_URL=
 SUPABASE_SERVICE_ROLE_KEY=
@@ -85,8 +92,10 @@ Notes:
 - If neither token is set, local cron/update routes are open for development.
 - `ADMIN_TOKEN` protects `/admin/review` with an HTTP-only admin session cookie after login.
 - `ENABLE_SCREENSHOT_ANALYSIS=true` captures URL-based analyzer screenshots with Playwright.
+- `ENABLE_REDDIT_SOURCE=true` enables the public Reddit JSON source in the daily pipeline.
+- `ENABLE_DOCS_SOURCE=true` enables official prompt/docs pages in the daily pipeline.
 - `AIBRIEFHQ_BASE_URL` is used for scripts, metadata, robots, sitemap, and social preview URLs.
-- `AIBRIEFHQ_STORAGE=supabase` switches daily digests, review decisions, and analyzer report JSON to Supabase REST storage.
+- `AIBRIEFHQ_STORAGE=supabase` switches daily digests, review decisions, analyzer report JSON, cron run logs, and telemetry events to Supabase REST storage.
 - Run `docs/supabase-schema.sql` in Supabase before enabling Supabase storage.
 
 ## Manual Update
@@ -108,6 +117,12 @@ For a protected setup:
 ```bash
 curl -X POST http://localhost:3000/api/cron/daily \
   -H "Authorization: Bearer $CRON_SECRET"
+```
+
+Check the latest scheduled and manual update status:
+
+```bash
+curl http://localhost:3000/api/cron/status
 ```
 
 ## Scheduled Updates
@@ -173,10 +188,12 @@ npm run build
 /api/daily        Current digest JSON
 /api/daily/update Manual update endpoint
 /api/cron/daily   Scheduler endpoint
+/api/cron/status  Latest cron/manual update status
 /api/landing/analyze Landing page analysis endpoint
 /api/landing/analyze/[id] Read or delete a saved analyzer report
 /api/landing/analyze/[id]/markdown Markdown export endpoint
 /api/landing/analyze/[id]/screenshot Screenshot image endpoint
+/api/telemetry Product event capture endpoint
 ```
 
 The prompt library provides copy-ready power prompts for GPT, Claude, Gemini, Cursor, Copilot, and Perplexity,
@@ -241,7 +258,7 @@ Before public launch:
 
 - Set `AIBRIEFHQ_BASE_URL` to the production domain.
 - Set `CRON_SECRET`, `ADMIN_TOKEN`, and provider credentials in the host environment.
-- Replace local filesystem persistence with a durable adapter such as Supabase/Postgres plus object storage.
+- Set `AIBRIEFHQ_STORAGE=supabase` and run `docs/supabase-schema.sql` for durable digest, review, analyzer, cron, and telemetry storage.
 - Review `/privacy` and `/terms` with legal counsel before collecting real customer data.
-- Configure production analytics and error monitoring.
+- Connect production analytics/error monitoring if you need hosted dashboards or alerts beyond the built-in telemetry event log.
 - Test `/api/cron/daily` from the deployed scheduler and confirm daily digest persistence.

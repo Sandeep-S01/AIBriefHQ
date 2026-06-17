@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { recordCronRun } from "@/src/lib/ai-intelligence/cron-log";
 import { runDailyUpdate } from "@/src/lib/ai-intelligence/pipeline";
 
 function isAuthorized(request: Request) {
@@ -23,18 +24,42 @@ async function handleCron(request: Request) {
     );
   }
 
-  const digest = await runDailyUpdate();
+  const startedAt = new Date().toISOString();
 
-  return NextResponse.json({
-    ok: true,
-    date: digest.date,
-    generatedAt: digest.generatedAt,
-    signalsReviewed: digest.metrics.find((metric) => metric.label === "Signals reviewed")?.value,
-    trendsCreated: digest.trends.length,
-    promptTipsCreated: digest.promptTips.length,
-    toolsCreated: digest.tools.length,
-    keywordsCreated: digest.keywords.length,
-  });
+  try {
+    const digest = await runDailyUpdate();
+    const response = {
+      ok: true,
+      date: digest.date,
+      generatedAt: digest.generatedAt,
+      signalsReviewed: digest.metrics.find((metric) => metric.label === "Signals reviewed")?.value,
+      trendsCreated: digest.trends.length,
+      promptTipsCreated: digest.promptTips.length,
+      toolsCreated: digest.tools.length,
+      keywordsCreated: digest.keywords.length,
+    };
+
+    await recordCronRun({
+      job: "daily-update",
+      status: "success",
+      startedAt,
+      finishedAt: new Date().toISOString(),
+      detail: response,
+    });
+
+    return NextResponse.json(response);
+  } catch (error) {
+    await recordCronRun({
+      job: "daily-update",
+      status: "failed",
+      startedAt,
+      finishedAt: new Date().toISOString(),
+      detail: {
+        message: error instanceof Error ? error.message : "Unknown daily update error",
+      },
+    });
+    throw error;
+  }
 }
 
 export async function GET(request: Request) {

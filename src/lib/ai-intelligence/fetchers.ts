@@ -1,4 +1,5 @@
 import { sourceConfigs } from "./source-config";
+import { parseDocsSignals, parseRedditSignals } from "./source-parsers";
 import type { RawSignal, SourceConfig, SourceCoverage } from "./types";
 
 interface GitHubRepo {
@@ -118,18 +119,59 @@ async function fetchRss(config: SourceConfig): Promise<RawSignal[]> {
   return items;
 }
 
+async function fetchReddit(config: SourceConfig): Promise<RawSignal[]> {
+  if (!config.url) return [];
+
+  const response = await fetch(config.url, {
+    headers: {
+      Accept: "application/json",
+      "User-Agent": "AIBriefHQ/1.0 daily AI trend research",
+    },
+    next: { revalidate: 60 * 60 },
+  });
+
+  if (!response.ok) {
+    throw new Error(`${config.name} ${response.status}`);
+  }
+
+  return parseRedditSignals(config, await response.json());
+}
+
+async function fetchDocs(config: SourceConfig): Promise<RawSignal[]> {
+  if (!config.url) return [];
+
+  const response = await fetch(config.url, {
+    headers: { Accept: "text/html" },
+    next: { revalidate: 60 * 60 * 12 },
+  });
+
+  if (!response.ok) {
+    throw new Error(`${config.name} ${response.status}`);
+  }
+
+  return parseDocsSignals(config, await response.text());
+}
+
+async function fetchSource(config: SourceConfig): Promise<RawSignal[]> {
+  if (config.type === "github") return fetchGitHub(config);
+  if (config.type === "reddit") return fetchReddit(config);
+  if (config.type === "docs") return fetchDocs(config);
+  return fetchRss(config);
+}
+
 export async function fetchSignals(): Promise<{ signals: RawSignal[]; sources: SourceCoverage[] }> {
   const signals: RawSignal[] = [];
   const sources: SourceCoverage[] = [];
 
   for (const config of sourceConfigs) {
     if (!config.enabled) {
-      sources.push(sourceCoverageFor(config, config.type === "reddit" ? "Needs API" : "Skipped"));
+      const health = config.type === "reddit" || config.type === "docs" ? "Needs API" : "Skipped";
+      sources.push(sourceCoverageFor(config, health));
       continue;
     }
 
     try {
-      const result = config.type === "github" ? await fetchGitHub(config) : await fetchRss(config);
+      const result = await fetchSource(config);
       signals.push(...result);
       sources.push(sourceCoverageFor(config, "Active"));
     } catch {
