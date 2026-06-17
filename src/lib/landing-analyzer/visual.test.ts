@@ -31,7 +31,7 @@ test("shouldCaptureScreenshot only enables URL screenshots when explicitly confi
 
 test("buildVisualFindings returns above-the-fold CRO checks", () => {
   const findings = buildVisualFindings({
-    content: "AI Labs Daily AI Briefing. We scan trusted AI sources every morning and turn noise into actions.",
+    content: "AIBriefHQ Daily AI Briefing. We scan trusted AI sources every morning and turn noise into actions.",
     screenshotPath: "data/landing-analyses/screenshots/report.png",
     screenshotUrl: "/api/landing/analyze/report/screenshot",
   });

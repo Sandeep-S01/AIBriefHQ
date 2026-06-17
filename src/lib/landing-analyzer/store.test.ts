@@ -8,7 +8,7 @@ import { deleteLandingAnalysis, readLandingAnalysis, saveLandingAnalysis } from 
 test("readLandingAnalysis returns a saved analysis by id", async () => {
   const analysis = analyzeLandingPage({
     content:
-      "AI Labs daily AI briefing for builders. It scans trusted AI sources every morning and turns noisy updates into trends, prompt tips, tool guidance, and source-backed recommendations.",
+      "AIBriefHQ daily AI briefing for builders. It scans trusted AI sources every morning and turns noisy updates into trends, prompt tips, tool guidance, and source-backed recommendations.",
     inputSource: "pasted",
   });
 
@@ -29,7 +29,7 @@ test("readLandingAnalysis returns null for unknown ids", async () => {
 test("deleteLandingAnalysis removes a saved report and its screenshot", async () => {
   const analysis = analyzeLandingPage({
     content:
-      "AI Labs daily AI briefing for builders. It scans trusted AI sources every morning and turns noisy updates into trends, prompt tips, tool guidance, and source-backed recommendations.",
+      "AIBriefHQ daily AI briefing for builders. It scans trusted AI sources every morning and turns noisy updates into trends, prompt tips, tool guidance, and source-backed recommendations.",
     inputSource: "pasted",
   });
   const screenshotDir = path.join(process.cwd(), "data", "landing-analyses", "screenshots");

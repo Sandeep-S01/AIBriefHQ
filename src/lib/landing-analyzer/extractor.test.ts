@@ -7,7 +7,7 @@ test("extractLandingPageText keeps metadata, headings, body copy, and CTAs", () 
     <!doctype html>
     <html>
       <head>
-        <title>AI Labs - Daily AI Briefing</title>
+        <title>AIBriefHQ - Daily AI Briefing</title>
         <meta name="description" content="Track daily AI trends, prompts, and tool changes.">
         <style>.hidden { display: none; }</style>
         <script>console.log("ignore me")</script>
@@ -15,14 +15,14 @@ test("extractLandingPageText keeps metadata, headings, body copy, and CTAs", () 
       <body>
         <nav>Home Pricing</nav>
         <h1>Know what changed in AI today</h1>
-        <p>AI Labs scans trusted sources and turns noisy updates into actions.</p>
+        <p>AIBriefHQ scans trusted sources and turns noisy updates into actions.</p>
         <a href="/brief">Read today's brief</a>
         <button>Analyze my landing page</button>
       </body>
     </html>
   `);
 
-  assert.match(text, /AI Labs - Daily AI Briefing/);
+  assert.match(text, /AIBriefHQ - Daily AI Briefing/);
   assert.match(text, /Track daily AI trends/);
   assert.match(text, /Know what changed in AI today/);
   assert.match(text, /Read today's brief/);

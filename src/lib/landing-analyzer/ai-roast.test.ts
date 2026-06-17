@@ -3,7 +3,7 @@ import test from "node:test";
 import { createLandingAnalysis } from "./ai-roast.ts";
 
 const content =
-  "AI Labs daily AI briefing for builders. It scans trusted AI sources every morning and turns noisy updates into trends, prompt tips, tool guidance, source proof, and recommendations.";
+  "AIBriefHQ daily AI briefing for builders. It scans trusted AI sources every morning and turns noisy updates into trends, prompt tips, tool guidance, source proof, and recommendations.";
 
 test("createLandingAnalysis uses rule-based mode when no OpenAI API key exists", async () => {
   const analysis = await createLandingAnalysis({

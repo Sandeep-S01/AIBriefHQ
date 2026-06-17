@@ -8,7 +8,7 @@ test("formatLandingAnalysisMarkdown exports score, source, roast, blockers, and 
     url: "https://example.com",
     inputSource: "url",
     content:
-      "AI Labs daily AI briefing for builders. It scans trusted AI sources every morning and turns noisy updates into trends, prompt tips, tool guidance, source proof, and recommendations.",
+      "AIBriefHQ daily AI briefing for builders. It scans trusted AI sources every morning and turns noisy updates into trends, prompt tips, tool guidance, source proof, and recommendations.",
   });
 
   const markdown = formatLandingAnalysisMarkdown(analysis);

@@ -10,7 +10,7 @@ function report(overrides: Partial<LandingAnalysis>): LandingAnalysis {
     inputSource: "pasted",
     analysisMode: "rule-based",
     createdAt: "2026-06-16T10:00:00.000Z",
-    detectedOffer: "AI Labs daily brief",
+    detectedOffer: "AIBriefHQ daily brief",
     audience: "AI builders",
     conversionScore: 72,
     roast: [],
@@ -23,7 +23,7 @@ function report(overrides: Partial<LandingAnalysis>): LandingAnalysis {
 
 test("filterLandingAnalysisHistory matches query across offer, audience, and URL", () => {
   const reports = [
-    report({ id: "one", detectedOffer: "AI Labs daily brief", audience: "founders" }),
+    report({ id: "one", detectedOffer: "AIBriefHQ daily brief", audience: "founders" }),
     report({ id: "two", detectedOffer: "Prompt vault", audience: "marketers", url: "https://example.com/prompts" }),
   ];
 

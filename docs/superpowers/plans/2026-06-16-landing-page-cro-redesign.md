@@ -14,7 +14,7 @@
 
 The landing page should sell this promise:
 
-> Stop chasing AI updates. Every morning, AI Labs tells you what changed, why it matters, what prompt to try, and which tool to use.
+> Stop chasing AI updates. Every morning, AIBriefHQ tells you what changed, why it matters, what prompt to try, and which tool to use.
 
 The product dashboard still exists. The landing page explains the value before dropping users into the workspace.
 
@@ -110,7 +110,7 @@ export default function LandingPage() {
         Stop chasing AI updates.
       </h1>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
-        AI Labs turns daily AI source noise into trends, prompt ideas, tool guidance, and keyword context.
+        AIBriefHQ turns daily AI source noise into trends, prompt ideas, tool guidance, and keyword context.
       </p>
       <Link
         href="/brief"
@@ -163,7 +163,7 @@ export default function LandingHero() {
             Know what changed in AI before your second coffee.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600">
-            AI Labs scans GitHub, research feeds, product updates, and trusted sources every morning,
+            AIBriefHQ scans GitHub, research feeds, product updates, and trusted sources every morning,
             then turns the noise into trends, prompt patterns, tool guidance, and source-backed recommendations.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -209,7 +209,7 @@ export default function MorningPain() {
     <section className="bg-slate-50">
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:px-8">
         <div className="rounded-lg border border-slate-200 bg-white p-5">
-          <h2 className="text-xl font-semibold tracking-tight text-slate-950">Before AI Labs</h2>
+          <h2 className="text-xl font-semibold tracking-tight text-slate-950">Before AIBriefHQ</h2>
           <div className="mt-5 space-y-3">
             {before.map((item) => (
               <div key={item} className="flex items-center gap-3 text-sm text-slate-600">
@@ -220,7 +220,7 @@ export default function MorningPain() {
           </div>
         </div>
         <div className="rounded-lg border border-slate-200 bg-white p-5">
-          <h2 className="text-xl font-semibold tracking-tight text-slate-950">After AI Labs</h2>
+          <h2 className="text-xl font-semibold tracking-tight text-slate-950">After AIBriefHQ</h2>
           <div className="mt-5 space-y-3">
             {after.map((item) => (
               <div key={item} className="flex items-center gap-3 text-sm text-slate-600">
@@ -312,7 +312,7 @@ export default function TrustSection() {
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Why this brief is not AI slop</h2>
             <p className="mt-2 text-sm leading-6 text-slate-300">
-              Every useful insight needs receipts. AI Labs keeps sources, confidence, and practical context visible.
+              Every useful insight needs receipts. AIBriefHQ keeps sources, confidence, and practical context visible.
             </p>
           </div>
         </div>
@@ -536,9 +536,9 @@ In `src/app/layout.tsx`, set:
 
 ```tsx
 export const metadata: Metadata = {
-  title: "AI Labs - Daily AI Briefing for Builders",
+  title: "AIBriefHQ - Daily AI Briefing for Builders",
   description:
-    "Stop chasing AI updates. AI Labs turns daily source noise into trends, prompt ideas, tool guidance, and keyword context.",
+    "Stop chasing AI updates. AIBriefHQ turns daily source noise into trends, prompt ideas, tool guidance, and keyword context.",
 };
 ```
 

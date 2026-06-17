@@ -5,7 +5,7 @@ import { createAiCompetitorInsights } from "./ai-competitor.ts";
 
 const competitorSet = compareMultipleLandingPages({
   primaryContent:
-    "AI Labs. Daily AI briefing for builders. We scan trusted sources every morning and turn AI noise into trends and recommendations.",
+    "AIBriefHQ. Daily AI briefing for builders. We scan trusted sources every morning and turn AI noise into trends and recommendations.",
   competitors: [
     {
       url: "https://competitor.example",
@@ -17,7 +17,7 @@ const competitorSet = compareMultipleLandingPages({
 
 test("createAiCompetitorInsights returns null when no OpenAI API key exists", async () => {
   const insights = await createAiCompetitorInsights({
-    primaryContent: "AI Labs daily briefing",
+    primaryContent: "AIBriefHQ daily briefing",
     competitorSet,
     env: {},
   });
@@ -43,7 +43,7 @@ test("createAiCompetitorInsights returns normalized AI strategy when OpenAI succ
     );
 
   const insights = await createAiCompetitorInsights({
-    primaryContent: "AI Labs daily briefing",
+    primaryContent: "AIBriefHQ daily briefing",
     competitorSet,
     env: { OPENAI_API_KEY: "test-key", OPENAI_MODEL: "gpt-5.5" },
     fetcher: fakeFetch,
@@ -59,7 +59,7 @@ test("createAiCompetitorInsights returns null when OpenAI fails", async () => {
     new Response(JSON.stringify({ error: { message: "bad request" } }), { status: 400 });
 
   const insights = await createAiCompetitorInsights({
-    primaryContent: "AI Labs daily briefing",
+    primaryContent: "AIBriefHQ daily briefing",
     competitorSet,
     env: { OPENAI_API_KEY: "test-key" },
     fetcher: failingFetch,

@@ -5,7 +5,7 @@ import { compareLandingPages, compareMultipleLandingPages } from "./compare.ts";
 test("compareLandingPages identifies competitor strengths and specific adaptation guidance", () => {
   const comparison = compareLandingPages({
     primaryContent:
-      "AI Labs. Daily AI briefing for builders. We scan trusted sources every morning and turn AI noise into trends and recommendations.",
+      "AIBriefHQ. Daily AI briefing for builders. We scan trusted sources every morning and turn AI noise into trends and recommendations.",
     competitorUrl: "https://competitor.example",
     competitorContent:
       "Know exactly what changed in AI today. Start your 5-minute brief. Trusted by 4,000 product teams. See sources, confidence, and examples.",
@@ -23,7 +23,7 @@ test("compareLandingPages identifies competitor strengths and specific adaptatio
 test("compareMultipleLandingPages ranks up to three competitors and reports the biggest gap", () => {
   const result = compareMultipleLandingPages({
     primaryContent:
-      "AI Labs. Daily AI briefing for builders. We scan trusted sources every morning and turn AI noise into trends and recommendations.",
+      "AIBriefHQ. Daily AI briefing for builders. We scan trusted sources every morning and turn AI noise into trends and recommendations.",
     competitors: [
       {
         url: "https://one.example",
