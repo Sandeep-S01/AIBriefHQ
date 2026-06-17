@@ -59,13 +59,13 @@ The `data/` folder is ignored by git.
 Optional:
 
 ```env
+AIBRIEFHQ_BASE_URL=http://localhost:3000
 GITHUB_TOKEN=your_github_token
 OPENAI_API_KEY=your_openai_api_key
 OPENAI_MODEL=gpt-5.5
 UPDATE_API_TOKEN=local-update-token
 CRON_SECRET=cron-secret-token
 ADMIN_TOKEN=admin-review-token
-AI_LABS_BASE_URL=http://localhost:3000
 DAILY_UPDATE_HOUR=8
 DAILY_UPDATE_MINUTE=0
 ENABLE_SCREENSHOT_ANALYSIS=true
@@ -81,6 +81,7 @@ Notes:
 - If neither token is set, local cron/update routes are open for development.
 - `ADMIN_TOKEN` protects `/admin/review`. When set, open `/admin/review?token=...`.
 - `ENABLE_SCREENSHOT_ANALYSIS=true` captures URL-based analyzer screenshots with Playwright.
+- `AIBRIEFHQ_BASE_URL` is used for scripts, metadata, robots, sitemap, and social preview URLs.
 
 ## Manual Update
 
@@ -157,6 +158,8 @@ npm run build
 /prompts          Prompt power library with tool prompts and prompt modifiers
 /analyze          Landing page CRO analyzer
 /analyze/history  Search, filter, export, share, or delete saved CRO reports
+/privacy          Starter privacy policy
+/terms            Starter terms of use
 /share/analyze/[id] Public read-only analyzer report
 /lab              Pipeline operations
 /archive          Saved digest history and comparison
@@ -223,3 +226,14 @@ Saved digest files are listed at:
 ```
 
 Use the date selector to inspect a previous digest and compare signal counts, trend counts, prompt tips, and keywords against the previous saved day.
+
+## Production Readiness
+
+Before public launch:
+
+- Set `AIBRIEFHQ_BASE_URL` to the production domain.
+- Set `CRON_SECRET`, `ADMIN_TOKEN`, and provider credentials in the host environment.
+- Replace local filesystem persistence with a durable adapter such as Supabase/Postgres plus object storage.
+- Review `/privacy` and `/terms` with legal counsel before collecting real customer data.
+- Configure production analytics and error monitoring.
+- Test `/api/cron/daily` from the deployed scheduler and confirm daily digest persistence.

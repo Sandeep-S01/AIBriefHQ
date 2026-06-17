@@ -1,4 +1,4 @@
-const baseUrl = process.env.AI_LABS_BASE_URL || "http://localhost:3000";
+const baseUrl = process.env.AIBRIEFHQ_BASE_URL || process.env.AI_LABS_BASE_URL || "http://localhost:3000";
 const token = process.env.CRON_SECRET || process.env.UPDATE_API_TOKEN;
 const endpoint = new URL("/api/cron/daily", baseUrl);
 
