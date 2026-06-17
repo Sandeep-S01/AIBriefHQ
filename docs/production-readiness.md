@@ -10,6 +10,7 @@ This checklist tracks the production hardening work.
 - `robots.ts` and `sitemap.ts` are generated from the configured base URL.
 - Open Graph image generation is available at `/opengraph-image`.
 - Starter `/privacy` and `/terms` pages exist.
+- Admin review uses a cookie-based token login when `ADMIN_TOKEN` is configured.
 - Local runtime data, `.next`, `node_modules`, and `.claude` are ignored by git.
 
 ## Still Requires External Setup
@@ -33,5 +34,5 @@ Use Supabase for first production release:
 ## Launch Blockers
 
 - Do not rely on local `data/` storage in serverless production.
-- Do not use query-string admin tokens for long-term production access.
+- Do not share the `ADMIN_TOKEN`; rotate it after demos or contractor access.
 - Do not publish generated summaries without source links and freshness context.

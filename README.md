@@ -83,7 +83,7 @@ Notes:
 - `CRON_SECRET` protects `/api/cron/daily`.
 - If `CRON_SECRET` is missing, the cron route falls back to `UPDATE_API_TOKEN`.
 - If neither token is set, local cron/update routes are open for development.
-- `ADMIN_TOKEN` protects `/admin/review`. When set, open `/admin/review?token=...`.
+- `ADMIN_TOKEN` protects `/admin/review` with an HTTP-only admin session cookie after login.
 - `ENABLE_SCREENSHOT_ANALYSIS=true` captures URL-based analyzer screenshots with Playwright.
 - `AIBRIEFHQ_BASE_URL` is used for scripts, metadata, robots, sitemap, and social preview URLs.
 - `AIBRIEFHQ_STORAGE=supabase` switches daily digests, review decisions, and analyzer report JSON to Supabase REST storage.
@@ -217,11 +217,13 @@ Review decisions are stored locally in:
 data/ai-intelligence/reviews.json
 ```
 
-If `ADMIN_TOKEN` is configured, use:
+If `ADMIN_TOKEN` is configured, open:
 
 ```text
-/admin/review?token=your-token
+/admin/review
 ```
+
+Then sign in with the configured admin token.
 
 ## Archive
 

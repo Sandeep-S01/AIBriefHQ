@@ -1,11 +1,60 @@
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import Link from "next/link";
-import { Check, ExternalLink, X } from "lucide-react";
-import { assertAdminFormToken, assertAdminToken, isAdminEnabled } from "@/src/lib/ai-intelligence/admin-auth";
+import { Check, ExternalLink, LogOut, X } from "lucide-react";
+import {
+  ADMIN_COOKIE_NAME,
+  createAdminSessionValue,
+  isAdminEnabled,
+  isAdminSessionValid,
+  isAdminTokenValid,
+} from "@/src/lib/ai-intelligence/admin-auth";
 import { getReviewDecisions, saveReviewDecision } from "@/src/lib/ai-intelligence/review-store";
 import { readDailyDigest } from "@/src/lib/ai-intelligence/store";
 
 export const dynamic = "force-dynamic";
+
+async function requireAdminSession() {
+  const cookieStore = await cookies();
+  const session = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
+
+  if (!isAdminSessionValid(session)) {
+    throw new Error("Unauthorized");
+  }
+}
+
+async function loginAdmin(formData: FormData) {
+  "use server";
+
+  const token = String(formData.get("adminToken") || "");
+
+  if (!isAdminTokenValid(token)) {
+    redirect("/admin/review?error=invalid-token");
+  }
+
+  const expectedToken = process.env.ADMIN_TOKEN;
+  if (expectedToken) {
+    const cookieStore = await cookies();
+    cookieStore.set(ADMIN_COOKIE_NAME, createAdminSessionValue(expectedToken), {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/admin",
+      maxAge: 60 * 60 * 8,
+    });
+  }
+
+  redirect("/admin/review");
+}
+
+async function logoutAdmin() {
+  "use server";
+
+  const cookieStore = await cookies();
+  cookieStore.delete(ADMIN_COOKIE_NAME);
+  redirect("/admin/review");
+}
 
 async function reviewItem(formData: FormData) {
   "use server";
@@ -17,7 +66,7 @@ async function reviewItem(formData: FormData) {
   const titleOverride = String(formData.get("titleOverride") || "").trim();
   const descriptionOverride = String(formData.get("descriptionOverride") || "").trim();
 
-  assertAdminFormToken(formData);
+  await requireAdminSession();
 
   if (!id || !type || !["approved", "rejected"].includes(status)) {
     return;
@@ -37,8 +86,48 @@ async function reviewItem(formData: FormData) {
 
 export default async function ReviewQueuePage(props: PageProps<"/admin/review">) {
   const searchParams = await props.searchParams;
-  const adminToken = typeof searchParams.token === "string" ? searchParams.token : undefined;
-  assertAdminToken(adminToken);
+  const cookieStore = await cookies();
+  const isAuthorized = isAdminSessionValid(cookieStore.get(ADMIN_COOKIE_NAME)?.value);
+  const authError = typeof searchParams.error === "string" ? searchParams.error : "";
+
+  if (isAdminEnabled() && !isAuthorized) {
+    return (
+      <main className="min-h-screen bg-slate-50">
+        <div className="mx-auto max-w-md px-4 py-12 sm:px-6">
+          <Link href="/" className="text-sm font-medium text-blue-700 hover:text-blue-900">
+            Back to AIBriefHQ
+          </Link>
+          <section className="mt-6 rounded-lg border border-slate-200 bg-white p-5">
+            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Admin</p>
+            <h1 className="mt-2 text-[28px] font-semibold tracking-tight text-slate-950">Sign in to review queue</h1>
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              Enter the admin token configured in the deployment environment. The token is stored as an HTTP-only session
+              cookie after login.
+            </p>
+            {authError === "invalid-token" ? (
+              <p className="mt-3 rounded-md border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
+                Invalid admin token.
+              </p>
+            ) : null}
+            <form action={loginAdmin} className="mt-5 grid gap-3">
+              <label className="block">
+                <span className="text-xs font-medium uppercase tracking-wide text-slate-500">Admin token</span>
+                <input
+                  name="adminToken"
+                  type="password"
+                  required
+                  className="mt-1 h-10 w-full rounded-md border border-slate-200 px-3 text-sm outline-none focus:border-slate-400"
+                />
+              </label>
+              <button type="submit" className="inline-flex h-10 items-center justify-center rounded-md bg-slate-950 px-4 text-sm font-medium text-white">
+                Sign in
+              </button>
+            </form>
+          </section>
+        </div>
+      </main>
+    );
+  }
 
   const digest = await readDailyDigest();
   const decisions = await getReviewDecisions();
@@ -85,9 +174,15 @@ export default async function ReviewQueuePage(props: PageProps<"/admin/review">)
             Approve or reject generated trends, prompt tips, tool guidance, and keyword definitions before relying on them.
           </p>
           {isAdminEnabled() && (
-            <p className="mt-2 text-sm font-medium text-amber-700">
-              Admin token protection is enabled for this page and its actions.
-            </p>
+            <form action={logoutAdmin} className="mt-3">
+              <button
+                type="submit"
+                className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-200 px-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              >
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+                Sign out
+              </button>
+            </form>
           )}
         </div>
       </header>
@@ -149,7 +244,6 @@ export default async function ReviewQueuePage(props: PageProps<"/admin/review">)
                     <form action={reviewItem} className="grid gap-2">
                       <input type="hidden" name="id" value={item.id} />
                       <input type="hidden" name="type" value={item.type} />
-                      {adminToken && <input type="hidden" name="adminToken" value={adminToken} />}
                       <input
                         name="titleOverride"
                         defaultValue={decision?.titleOverride || item.title}

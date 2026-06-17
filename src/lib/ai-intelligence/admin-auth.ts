@@ -1,30 +1,31 @@
-import { redirect } from "next/navigation";
+import crypto from "node:crypto";
+
+export const ADMIN_COOKIE_NAME = "aibriefhq_admin";
 
 export function isAdminEnabled() {
   return Boolean(process.env.ADMIN_TOKEN);
 }
 
-export function assertAdminToken(token: string | string[] | undefined) {
-  const expectedToken = process.env.ADMIN_TOKEN;
-
-  if (!expectedToken) {
-    return;
-  }
-
-  const providedToken = Array.isArray(token) ? token[0] : token;
-  if (providedToken !== expectedToken) {
-    redirect("/");
-  }
+export function createAdminSessionValue(token: string) {
+  return crypto.createHash("sha256").update(token).digest("hex");
 }
 
-export function assertAdminFormToken(formData: FormData) {
-  const expectedToken = process.env.ADMIN_TOKEN;
-
+export function isAdminSessionValid(cookieValue: string | undefined, expectedToken = process.env.ADMIN_TOKEN) {
   if (!expectedToken) {
-    return;
+    return true;
   }
 
-  if (String(formData.get("adminToken") || "") !== expectedToken) {
-    throw new Error("Unauthorized");
+  if (!cookieValue) {
+    return false;
   }
+
+  return cookieValue === createAdminSessionValue(expectedToken);
+}
+
+export function isAdminTokenValid(token: string | undefined, expectedToken = process.env.ADMIN_TOKEN) {
+  if (!expectedToken) {
+    return true;
+  }
+
+  return token === expectedToken;
 }
