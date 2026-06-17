@@ -18,7 +18,7 @@ export default function CopyPromptButton({ value }: { value: string }) {
     <button
       type="button"
       onClick={copyValue}
-      className="inline-flex h-9 items-center gap-2 rounded-md bg-slate-950 px-3 text-sm font-medium text-white hover:bg-slate-800"
+      className="inline-flex h-9 items-center gap-2 rounded-md bg-[#2563eb] px-3 text-sm font-medium text-white shadow-sm shadow-blue-600/20 transition hover:bg-[#1d4ed8]"
     >
       {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
       {copied ? "Copied" : "Copy prompt"}

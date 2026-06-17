@@ -28,13 +28,13 @@ export default async function PromptLibraryPage({ searchParams }: { searchParams
     <main className="min-h-screen bg-slate-50">
       <header className="border-b border-slate-200 bg-white">
         <div className="px-4 py-6 sm:px-6 lg:px-8">
-          <Link href="/brief" className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-950">
+          <Link href="/brief" className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-[#1d4ed8]">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to brief
           </Link>
           <div className="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-end">
             <div>
-              <p className="text-sm font-medium text-slate-500">Prompt power library</p>
+              <p className="text-sm font-medium text-[#1d4ed8]">Prompt power library</p>
               <h1 className="mt-2 max-w-4xl text-[32px] font-semibold tracking-tight text-slate-950">
                 Copy stronger prompts for the AI tool you are using.
               </h1>
@@ -45,7 +45,7 @@ export default async function PromptLibraryPage({ searchParams }: { searchParams
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                <Sparkles className="h-4 w-4 text-slate-500" aria-hidden="true" />
+                <Sparkles className="h-4 w-4 text-[#2563eb]" aria-hidden="true" />
                 <p className="mt-2 text-2xl font-semibold text-slate-950">{library.toolPrompts.length}</p>
                 <p className="text-xs text-slate-500">Tool prompts</p>
               </div>
@@ -110,7 +110,7 @@ export default async function PromptLibraryPage({ searchParams }: { searchParams
               </select>
             </label>
             <div className="flex items-end gap-2">
-              <button type="submit" className="inline-flex h-10 items-center justify-center rounded-md bg-slate-950 px-4 text-sm font-medium text-white hover:bg-slate-800">
+              <button type="submit" className="inline-flex h-10 items-center justify-center rounded-md bg-[#2563eb] px-4 text-sm font-medium text-white shadow-sm shadow-blue-600/20 hover:bg-[#1d4ed8]">
                 Apply
               </button>
               <Link href="/prompts" className="inline-flex h-10 items-center justify-center rounded-md border border-slate-200 px-3 text-sm font-medium text-slate-700 hover:bg-slate-50">
@@ -136,7 +136,7 @@ export default async function PromptLibraryPage({ searchParams }: { searchParams
                     <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                       <div>
                         <div className="flex items-center gap-2">
-                          <BrainCircuit className="h-4 w-4 text-blue-600" aria-hidden="true" />
+                          <BrainCircuit className="h-4 w-4 text-[#2563eb]" aria-hidden="true" />
                           <h3 className="text-base font-semibold text-slate-950">{prompt.tool}</h3>
                         </div>
                         <p className="mt-2 text-sm leading-6 text-slate-600">{prompt.bestFor}</p>
@@ -157,7 +157,7 @@ export default async function PromptLibraryPage({ searchParams }: { searchParams
                         {prompt.modifiers.map((modifierId) => {
                           const category = library.modifierCategories.find((item) => item.id === modifierId);
                           return category ? (
-                            <span key={modifierId} className="h-fit rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 ring-1 ring-blue-200">
+                            <span key={modifierId} className="h-fit rounded-full bg-[#eff5ff] px-2.5 py-1 text-xs font-medium text-[#173ea7] ring-1 ring-[#bcd3ff]">
                               {category.title}
                             </span>
                           ) : null;
@@ -167,7 +167,7 @@ export default async function PromptLibraryPage({ searchParams }: { searchParams
                     {prompt.sourceUrls.length ? (
                       <div>
                         <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Related source</p>
-                        <a href={prompt.sourceUrls[0]} target="_blank" rel="noreferrer" className="mt-2 block truncate text-sm font-medium text-blue-700 hover:text-blue-900">
+                        <a href={prompt.sourceUrls[0]} target="_blank" rel="noreferrer" className="mt-2 block truncate text-sm font-medium text-[#1d4ed8] hover:text-[#173ea7]">
                           {prompt.sourceUrls[0]}
                         </a>
                       </div>

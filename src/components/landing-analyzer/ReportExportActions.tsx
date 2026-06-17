@@ -26,7 +26,7 @@ export default function ReportExportActions({ reportId }: { reportId: string }) 
       <button
         type="button"
         onClick={copyMarkdown}
-        className="inline-flex h-10 items-center gap-2 rounded-md border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+        className="inline-flex h-10 items-center gap-2 rounded-md border border-[#bcd3ff] bg-white px-4 text-sm font-medium text-[#173ea7] transition hover:bg-[#eff5ff]"
       >
         <Clipboard className="h-4 w-4" aria-hidden="true" />
         {copyLabel}
@@ -35,7 +35,7 @@ export default function ReportExportActions({ reportId }: { reportId: string }) 
         href={markdownUrl}
         download={`landing-cro-report-${reportId}.md`}
         onClick={() => trackProductEvent("report_markdown_downloaded", { reportId })}
-        className="inline-flex h-10 items-center gap-2 rounded-md border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+        className="inline-flex h-10 items-center gap-2 rounded-md border border-[#bcd3ff] bg-white px-4 text-sm font-medium text-[#173ea7] transition hover:bg-[#eff5ff]"
       >
         <Download className="h-4 w-4" aria-hidden="true" />
         Download Markdown

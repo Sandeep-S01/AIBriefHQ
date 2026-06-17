@@ -50,7 +50,7 @@ export default async function ArchivePage(props: PageProps<"/archive">) {
             <select
               name="date"
               defaultValue={selectedDate}
-              className="mt-1 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm outline-none focus:border-slate-400"
+              className="mt-1 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm outline-none focus:border-[#2563eb]"
             >
               {dates.length > 0 ? (
                 dates.map((date) => (
@@ -63,7 +63,7 @@ export default async function ArchivePage(props: PageProps<"/archive">) {
               )}
             </select>
           </label>
-          <button className="mt-3 h-10 rounded-md bg-slate-950 px-4 text-sm font-medium text-white" type="submit">
+          <button className="mt-3 h-10 rounded-md bg-[#2563eb] px-4 text-sm font-medium text-white shadow-sm shadow-blue-600/20 hover:bg-[#1d4ed8]" type="submit">
             Load date
           </button>
         </form>
@@ -102,7 +102,7 @@ export default async function ArchivePage(props: PageProps<"/archive">) {
               <article key={trend.id} className="p-4">
                 <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
                   <div>
-                    <Link href={`/trends/${encodeURIComponent(trend.id)}`} className="text-base font-semibold text-slate-950 hover:text-blue-700">
+                    <Link href={`/trends/${encodeURIComponent(trend.id)}`} className="text-base font-semibold text-slate-950 hover:text-[#1d4ed8]">
                       {trend.title}
                     </Link>
                     <p className="mt-2 text-sm leading-6 text-slate-600">{trend.summary}</p>

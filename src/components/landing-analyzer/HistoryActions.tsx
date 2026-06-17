@@ -28,14 +28,14 @@ export default function HistoryActions({ reportId }: { reportId: string }) {
     <div className="flex flex-wrap gap-2">
       <Link
         href={`/analyze/${reportId}`}
-        className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-200 px-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
+        className="inline-flex h-9 items-center gap-2 rounded-md border border-[#bcd3ff] px-3 text-sm font-medium text-[#173ea7] hover:bg-[#eff5ff]"
       >
         <ExternalLink className="h-4 w-4" aria-hidden="true" />
         Open
       </Link>
       <Link
         href={`/share/analyze/${reportId}`}
-        className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-200 px-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
+        className="inline-flex h-9 items-center gap-2 rounded-md border border-[#bcd3ff] px-3 text-sm font-medium text-[#173ea7] hover:bg-[#eff5ff]"
       >
         <Share2 className="h-4 w-4" aria-hidden="true" />
         Share
@@ -43,7 +43,7 @@ export default function HistoryActions({ reportId }: { reportId: string }) {
       <a
         href={`/api/landing/analyze/${reportId}/markdown`}
         download={`landing-cro-report-${reportId}.md`}
-        className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-200 px-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
+        className="inline-flex h-9 items-center gap-2 rounded-md border border-[#bcd3ff] px-3 text-sm font-medium text-[#173ea7] hover:bg-[#eff5ff]"
       >
         <Download className="h-4 w-4" aria-hidden="true" />
         Markdown

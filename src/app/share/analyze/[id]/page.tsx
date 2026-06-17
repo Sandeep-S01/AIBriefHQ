@@ -39,7 +39,7 @@ export default async function SharedAnalyzeReportPage(props: PageProps<"/share/a
               href={analysis.url}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:text-blue-900"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[#1d4ed8] hover:text-[#173ea7]"
             >
               Open analyzed page
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -100,12 +100,12 @@ export default async function SharedAnalyzeReportPage(props: PageProps<"/share/a
                 </div>
                 <div className="space-y-4 p-4">
                   {analysis.aiCompetitorInsights ? (
-                    <div className="rounded-md border border-blue-200 bg-blue-50 p-4">
-                      <p className="text-xs font-medium uppercase tracking-wide text-blue-700">AI strategy</p>
-                      <p className="mt-2 text-sm font-semibold text-blue-950">
+                    <div className="rounded-md border border-[#bcd3ff] bg-[#eff5ff] p-4">
+                      <p className="text-xs font-medium uppercase tracking-wide text-[#173ea7]">AI strategy</p>
+                      <p className="mt-2 text-sm font-semibold text-[#0b1f66]">
                         Strongest: {analysis.aiCompetitorInsights.strongestCompetitor}
                       </p>
-                      <p className="mt-2 text-sm leading-6 text-blue-900">
+                      <p className="mt-2 text-sm leading-6 text-[#173ea7]">
                         {analysis.aiCompetitorInsights.biggestPositioningGap}
                       </p>
                       <div className="mt-4 grid gap-3 md:grid-cols-3">
@@ -143,7 +143,7 @@ export default async function SharedAnalyzeReportPage(props: PageProps<"/share/a
                           href={comparison.competitorUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:text-blue-900"
+                          className="inline-flex items-center gap-2 text-sm font-medium text-[#1d4ed8] hover:text-[#173ea7]"
                         >
                           Open
                           <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -238,11 +238,11 @@ export default async function SharedAnalyzeReportPage(props: PageProps<"/share/a
                   {visualFindings.map((finding) => (
                     <div key={`${finding.area}-${finding.finding}`} className="p-4">
                       <div className="flex items-start gap-3">
-                        <Eye className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" aria-hidden="true" />
+                        <Eye className="mt-0.5 h-4 w-4 shrink-0 text-[#2563eb]" aria-hidden="true" />
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
                             <h3 className="text-sm font-semibold text-slate-950">{finding.area}</h3>
-                            <span className="rounded-full bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700">
+                            <span className="rounded-full bg-[#eff5ff] px-2 py-1 text-xs font-medium text-[#173ea7]">
                               {finding.severity}
                             </span>
                           </div>

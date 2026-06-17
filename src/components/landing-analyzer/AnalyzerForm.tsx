@@ -63,7 +63,7 @@ export default function AnalyzerForm() {
             value={url}
             onChange={(event) => setUrl(event.target.value)}
             placeholder="https://example.com"
-            className="mt-1 h-10 w-full rounded-md border border-slate-200 px-3 text-sm outline-none transition focus:border-slate-400"
+            className="mt-1 h-10 w-full rounded-md border border-slate-200 px-3 text-sm outline-none transition focus:border-[#2563eb]"
           />
         </label>
 
@@ -80,7 +80,7 @@ export default function AnalyzerForm() {
                   )
                 }
                 placeholder={`https://competitor-${index + 1}.com`}
-                className="h-10 w-full rounded-md border border-slate-200 px-3 text-sm outline-none transition focus:border-slate-400"
+                className="h-10 w-full rounded-md border border-slate-200 px-3 text-sm outline-none transition focus:border-[#2563eb]"
               />
             ))}
           </div>
@@ -92,7 +92,7 @@ export default function AnalyzerForm() {
             value={content}
             onChange={(event) => setContent(event.target.value)}
             rows={14}
-            className="mt-1 w-full resize-y rounded-md border border-slate-200 px-3 py-2 text-sm leading-6 outline-none transition focus:border-slate-400"
+            className="mt-1 w-full resize-y rounded-md border border-slate-200 px-3 py-2 text-sm leading-6 outline-none transition focus:border-[#2563eb]"
           />
         </label>
 
@@ -106,7 +106,7 @@ export default function AnalyzerForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-5 inline-flex h-10 items-center gap-2 rounded-md bg-slate-950 px-4 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-5 inline-flex h-10 items-center gap-2 rounded-md bg-[#2563eb] px-4 text-sm font-medium text-white shadow-sm shadow-blue-600/20 transition hover:bg-[#1d4ed8] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -133,7 +133,7 @@ export default function AnalyzerForm() {
                   <span
                     className={`mt-3 inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${
                       analysis.analysisMode === "ai-enhanced"
-                        ? "bg-blue-50 text-blue-700 ring-1 ring-blue-200"
+                        ? "bg-[#eff5ff] text-[#173ea7] ring-1 ring-[#bcd3ff]"
                         : "bg-slate-100 text-slate-700"
                     }`}
                   >
@@ -179,7 +179,7 @@ export default function AnalyzerForm() {
                   {analysis.recommendations.map((item, index) => (
                     <article key={item.title} className="rounded-md border border-slate-200 p-3">
                       <div className="flex gap-3">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-950 text-xs font-semibold text-white">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#2563eb] text-xs font-semibold text-white">
                           {index + 1}
                         </span>
                         <div>
@@ -215,7 +215,7 @@ export default function AnalyzerForm() {
           </div>
         ) : (
           <div className="flex min-h-[520px] flex-col justify-center p-6">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-slate-950 text-white">
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#2563eb] text-white shadow-sm shadow-blue-600/20">
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </div>
             <h2 className="mt-5 text-xl font-semibold tracking-tight text-slate-950">

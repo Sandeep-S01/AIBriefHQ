@@ -94,7 +94,7 @@ export default async function ReviewQueuePage(props: PageProps<"/admin/review">)
     return (
       <main className="min-h-screen bg-slate-50">
         <div className="mx-auto max-w-md px-4 py-12 sm:px-6">
-          <Link href="/" className="text-sm font-medium text-blue-700 hover:text-blue-900">
+          <Link href="/" className="text-sm font-medium text-[#1d4ed8] hover:text-[#173ea7]">
             Back to AIBriefHQ
           </Link>
           <section className="mt-6 rounded-lg border border-slate-200 bg-white p-5">
@@ -116,10 +116,10 @@ export default async function ReviewQueuePage(props: PageProps<"/admin/review">)
                   name="adminToken"
                   type="password"
                   required
-                  className="mt-1 h-10 w-full rounded-md border border-slate-200 px-3 text-sm outline-none focus:border-slate-400"
+                  className="mt-1 h-10 w-full rounded-md border border-slate-200 px-3 text-sm outline-none focus:border-[#2563eb]"
                 />
               </label>
-              <button type="submit" className="inline-flex h-10 items-center justify-center rounded-md bg-slate-950 px-4 text-sm font-medium text-white">
+              <button type="submit" className="inline-flex h-10 items-center justify-center rounded-md bg-[#2563eb] px-4 text-sm font-medium text-white shadow-sm shadow-blue-600/20 hover:bg-[#1d4ed8]">
                 Sign in
               </button>
             </form>
@@ -248,20 +248,20 @@ export default async function ReviewQueuePage(props: PageProps<"/admin/review">)
                         name="titleOverride"
                         defaultValue={decision?.titleOverride || item.title}
                         aria-label="Edited title"
-                        className="h-10 rounded-md border border-slate-200 px-3 text-sm outline-none focus:border-slate-400"
+                        className="h-10 rounded-md border border-slate-200 px-3 text-sm outline-none focus:border-[#2563eb]"
                       />
                       <input
                         name="descriptionOverride"
                         defaultValue={decision?.descriptionOverride || item.description}
                         aria-label="Edited description"
-                        className="h-10 rounded-md border border-slate-200 px-3 text-sm outline-none focus:border-slate-400"
+                        className="h-10 rounded-md border border-slate-200 px-3 text-sm outline-none focus:border-[#2563eb]"
                       />
                       <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
                         <input
                           name="note"
                           placeholder="Optional review note"
                           defaultValue={decision?.note || ""}
-                          className="h-10 rounded-md border border-slate-200 px-3 text-sm outline-none focus:border-slate-400"
+                          className="h-10 rounded-md border border-slate-200 px-3 text-sm outline-none focus:border-[#2563eb]"
                         />
                         <button
                           type="submit"

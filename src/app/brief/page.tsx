@@ -25,7 +25,7 @@ function StatusBadge({ value }: { value: string }) {
     value === "Rising"
       ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
       : value === "New today"
-        ? "bg-blue-50 text-blue-700 ring-blue-200"
+        ? "bg-[#eff5ff] text-[#173ea7] ring-[#bcd3ff]"
         : value === "Declining"
           ? "bg-rose-50 text-rose-700 ring-rose-200"
           : "bg-amber-50 text-amber-700 ring-amber-200";
@@ -106,14 +106,14 @@ export default async function Home(props: PageProps<"/">) {
             <div className="flex flex-wrap gap-2">
               <a
                 href="#trends"
-                className="inline-flex h-9 items-center gap-2 rounded-md bg-slate-950 px-3 text-sm font-medium text-white"
+                className="inline-flex h-9 items-center gap-2 rounded-md bg-[#2563eb] px-3 text-sm font-medium text-white shadow-sm shadow-blue-600/20 transition hover:bg-[#1d4ed8]"
               >
                 <Gauge className="h-4 w-4" aria-hidden="true" />
                 Review today
               </a>
               <a
                 href="#sources"
-                className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700"
+                className="inline-flex h-9 items-center gap-2 rounded-md border border-[#bcd3ff] bg-white px-3 text-sm font-medium text-[#173ea7] transition hover:bg-[#eff5ff]"
               >
                 <FileSearch className="h-4 w-4" aria-hidden="true" />
                 Audit sources
@@ -155,7 +155,7 @@ export default async function Home(props: PageProps<"/">) {
                 name="q"
                 defaultValue={query}
                 placeholder="Search trends, tools, keywords..."
-                className="mt-1 h-10 w-full rounded-md border border-slate-200 px-3 text-sm outline-none focus:border-slate-400"
+                className="mt-1 h-10 w-full rounded-md border border-slate-200 px-3 text-sm outline-none focus:border-[#2563eb]"
               />
             </label>
             <label className="block">
@@ -163,7 +163,7 @@ export default async function Home(props: PageProps<"/">) {
               <select
                 name="status"
                 defaultValue={status}
-                className="mt-1 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm outline-none focus:border-slate-400"
+                className="mt-1 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm outline-none focus:border-[#2563eb]"
               >
                 <option value="all">All statuses</option>
                 <option value="Rising">Rising</option>
@@ -177,7 +177,7 @@ export default async function Home(props: PageProps<"/">) {
               <select
                 name="source"
                 defaultValue={source}
-                className="mt-1 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm outline-none focus:border-slate-400"
+                className="mt-1 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm outline-none focus:border-[#2563eb]"
               >
                 <option value="all">All sources</option>
                 {digest.sources.map((item) => (
@@ -188,7 +188,7 @@ export default async function Home(props: PageProps<"/">) {
               </select>
             </label>
             <div className="flex items-end gap-2">
-              <button className="h-10 rounded-md bg-slate-950 px-4 text-sm font-medium text-white" type="submit">
+              <button className="h-10 rounded-md bg-[#2563eb] px-4 text-sm font-medium text-white shadow-sm shadow-blue-600/20 hover:bg-[#1d4ed8]" type="submit">
                 Apply
               </button>
               <Link
@@ -221,7 +221,7 @@ export default async function Home(props: PageProps<"/">) {
                         <span className="text-xs font-medium text-slate-500">{trend.confidence} confidence</span>
                       </div>
                       <h3 className="mt-2 text-base font-semibold text-slate-950">
-                        <Link href={`/trends/${encodeURIComponent(trend.id)}`} className="hover:text-blue-700">
+                        <Link href={`/trends/${encodeURIComponent(trend.id)}`} className="hover:text-[#1d4ed8]">
                           {trend.title}
                         </Link>
                       </h3>
@@ -294,7 +294,7 @@ export default async function Home(props: PageProps<"/">) {
               />
               <Link
                 href="/prompts"
-                className="inline-flex h-9 w-fit items-center gap-2 rounded-md bg-slate-950 px-3 text-sm font-medium text-white hover:bg-slate-800"
+                className="inline-flex h-9 w-fit items-center gap-2 rounded-md bg-[#2563eb] px-3 text-sm font-medium text-white shadow-sm shadow-blue-600/20 hover:bg-[#1d4ed8]"
               >
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
                 Open library
@@ -316,7 +316,7 @@ export default async function Home(props: PageProps<"/">) {
               {digest.promptTips.map((tip) => (
                 <article key={tip.title} className="p-4">
                   <div className="flex items-start gap-3">
-                    <Sparkles className="mt-1 h-[18px] w-[18px] shrink-0 text-blue-600" aria-hidden="true" />
+                    <Sparkles className="mt-1 h-[18px] w-[18px] shrink-0 text-[#2563eb]" aria-hidden="true" />
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="text-sm font-semibold text-slate-950">{tip.title}</h3>
@@ -356,7 +356,7 @@ export default async function Home(props: PageProps<"/">) {
                   {visibleTools.map((tool) => (
                     <tr key={tool.name} className="align-top">
                       <td className="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">
-                        <Link href={`/tools/${encodeURIComponent(tool.id)}`} className="hover:text-blue-700">
+                        <Link href={`/tools/${encodeURIComponent(tool.id)}`} className="hover:text-[#1d4ed8]">
                           {tool.name}
                         </Link>
                       </td>
@@ -386,7 +386,7 @@ export default async function Home(props: PageProps<"/">) {
               {visibleKeywords.map((entry) => (
                 <div key={entry.id} className="bg-white p-4">
                   <h3 className="text-sm font-semibold text-slate-950">
-                    <Link href={`/keywords/${encodeURIComponent(entry.id)}`} className="hover:text-blue-700">
+                    <Link href={`/keywords/${encodeURIComponent(entry.id)}`} className="hover:text-[#1d4ed8]">
                       {entry.keyword}
                     </Link>
                   </h3>

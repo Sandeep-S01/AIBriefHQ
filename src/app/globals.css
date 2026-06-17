@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
+  --background: #f7f9fd;
   --foreground: #0f172a;
+  --brand-50: #eff5ff;
+  --brand-100: #dbe8ff;
+  --brand-200: #bcd3ff;
+  --brand-600: #2563eb;
+  --brand-700: #1d4ed8;
+  --brand-800: #173ea7;
+  --brand-950: #0b1f66;
 }
 
 @theme inline {
@@ -30,4 +37,14 @@ button {
 
 html {
   scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--brand-100);
+  color: var(--brand-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-600);
+  outline-offset: 2px;
 }

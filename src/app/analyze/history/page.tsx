@@ -69,7 +69,7 @@ export default async function AnalyzeHistoryPage({ searchParams }: { searchParam
             </div>
             <Link
               href="/analyze"
-              className="inline-flex h-10 w-fit items-center gap-2 rounded-md bg-slate-950 px-4 text-sm font-medium text-white hover:bg-slate-800"
+              className="inline-flex h-10 w-fit items-center gap-2 rounded-md bg-[#2563eb] px-4 text-sm font-medium text-white shadow-sm shadow-blue-600/20 hover:bg-[#1d4ed8]"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               New analysis
@@ -156,7 +156,7 @@ export default async function AnalyzeHistoryPage({ searchParams }: { searchParam
               </select>
             </label>
             <div className="flex items-end gap-2">
-              <button type="submit" className="inline-flex h-10 items-center justify-center rounded-md bg-slate-950 px-4 text-sm font-medium text-white hover:bg-slate-800">
+              <button type="submit" className="inline-flex h-10 items-center justify-center rounded-md bg-[#2563eb] px-4 text-sm font-medium text-white shadow-sm shadow-blue-600/20 hover:bg-[#1d4ed8]">
                 Apply
               </button>
               <Link href="/analyze/history" className="inline-flex h-10 items-center justify-center rounded-md border border-slate-200 px-3 text-sm font-medium text-slate-700 hover:bg-slate-50">
@@ -187,13 +187,13 @@ export default async function AnalyzeHistoryPage({ searchParams }: { searchParam
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <Link href={`/analyze/${analysis.id}`} className="text-sm font-semibold text-slate-950 hover:text-blue-700">
+                        <Link href={`/analyze/${analysis.id}`} className="text-sm font-semibold text-slate-950 hover:text-[#1d4ed8]">
                           {analysis.detectedOffer}
                         </Link>
                         <span
                           className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                             analysis.analysisMode === "ai-enhanced"
-                              ? "bg-blue-50 text-blue-700 ring-1 ring-blue-200"
+                              ? "bg-[#eff5ff] text-[#173ea7] ring-1 ring-[#bcd3ff]"
                               : "bg-slate-100 text-slate-700"
                           }`}
                         >

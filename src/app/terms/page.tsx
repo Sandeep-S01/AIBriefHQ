@@ -23,7 +23,7 @@ export default function TermsPage() {
   return (
     <main className="min-h-screen bg-slate-50">
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-        <Link href="/" className="text-sm font-medium text-blue-700 hover:text-blue-900">
+        <Link href="/" className="text-sm font-medium text-[#1d4ed8] hover:text-[#173ea7]">
           Back to AIBriefHQ
         </Link>
         <h1 className="mt-6 text-[32px] font-semibold tracking-tight text-slate-950">Terms of Use</h1>

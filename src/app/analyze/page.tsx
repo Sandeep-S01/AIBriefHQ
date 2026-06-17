@@ -13,7 +13,7 @@ export default async function AnalyzePage() {
       <header className="border-b border-slate-200 bg-white">
         <div className="px-4 py-6 sm:px-6 lg:px-8">
           <div className="max-w-4xl">
-            <p className="text-sm font-medium text-slate-500">Landing page CRO analyzer</p>
+            <p className="text-sm font-medium text-[#1d4ed8]">Landing page CRO analyzer</p>
             <h1 className="mt-2 text-[32px] font-semibold tracking-tight text-slate-950">
               Roast a landing page and turn the critique into fixes.
             </h1>
@@ -28,17 +28,17 @@ export default async function AnalyzePage() {
       <div className="px-4 py-6 sm:px-6 lg:px-8">
         <section className="mb-6 grid gap-3 md:grid-cols-3">
           <div className="rounded-lg border border-slate-200 bg-white p-4">
-            <FileText className="h-5 w-5 text-slate-500" aria-hidden="true" />
+            <FileText className="h-5 w-5 text-[#2563eb]" aria-hidden="true" />
             <p className="mt-3 text-sm font-semibold text-slate-950">Content-first</p>
             <p className="mt-1 text-sm leading-6 text-slate-600">Analyze pasted copy or extract readable text from a URL.</p>
           </div>
           <div className="rounded-lg border border-slate-200 bg-white p-4">
-            <BarChart3 className="h-5 w-5 text-slate-500" aria-hidden="true" />
+            <BarChart3 className="h-5 w-5 text-[#2563eb]" aria-hidden="true" />
             <p className="mt-3 text-sm font-semibold text-slate-950">Conversion score</p>
             <p className="mt-1 text-sm leading-6 text-slate-600">Score is based on clarity, action path, trust, and urgency.</p>
           </div>
           <div className="rounded-lg border border-slate-200 bg-white p-4">
-            <ShieldCheck className="h-5 w-5 text-slate-500" aria-hidden="true" />
+            <ShieldCheck className="h-5 w-5 text-[#2563eb]" aria-hidden="true" />
             <p className="mt-3 text-sm font-semibold text-slate-950">Saved locally</p>
             <p className="mt-1 text-sm leading-6 text-slate-600">Each analysis is stored in the project data folder.</p>
           </div>
@@ -73,7 +73,7 @@ export default async function AnalyzePage() {
                   <span
                     className={`w-fit rounded-full px-2.5 py-1 text-xs font-medium ${
                       analysis.analysisMode === "ai-enhanced"
-                        ? "bg-blue-50 text-blue-700 ring-1 ring-blue-200"
+                        ? "bg-[#eff5ff] text-[#173ea7] ring-1 ring-[#bcd3ff]"
                         : "bg-slate-100 text-slate-700"
                     }`}
                   >

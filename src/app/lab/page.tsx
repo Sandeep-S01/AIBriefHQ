@@ -52,7 +52,7 @@ export default function Lab() {
       <header className="border-b border-slate-200 bg-white">
         <div className="px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-start gap-3">
-            <div className="mt-1 flex h-9 w-9 items-center justify-center rounded-lg bg-slate-950 text-white">
+            <div className="mt-1 flex h-9 w-9 items-center justify-center rounded-lg bg-[#2563eb] text-white shadow-sm shadow-blue-600/20">
               <FlaskConical className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>

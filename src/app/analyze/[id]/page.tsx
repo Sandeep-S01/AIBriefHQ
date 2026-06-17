@@ -48,7 +48,7 @@ export default async function AnalyzeReportPage(props: PageProps<"/analyze/[id]"
               <span
                 className={`mt-3 inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${
                   analysis.analysisMode === "ai-enhanced"
-                    ? "bg-blue-50 text-blue-700 ring-1 ring-blue-200"
+                    ? "bg-[#eff5ff] text-[#173ea7] ring-1 ring-[#bcd3ff]"
                     : "bg-slate-100 text-slate-700"
                 }`}
               >
@@ -59,7 +59,7 @@ export default async function AnalyzeReportPage(props: PageProps<"/analyze/[id]"
                   href={analysis.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:text-blue-900"
+                  className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-[#1d4ed8] hover:text-[#173ea7]"
                 >
                   Open original page
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -72,7 +72,7 @@ export default async function AnalyzeReportPage(props: PageProps<"/analyze/[id]"
               <ReportExportActions reportId={analysis.id} />
               <Link
                 href="/analyze"
-                className="inline-flex h-10 items-center gap-2 rounded-md bg-slate-950 px-4 text-sm font-medium text-white"
+                className="inline-flex h-10 items-center gap-2 rounded-md bg-[#2563eb] px-4 text-sm font-medium text-white shadow-sm shadow-blue-600/20 hover:bg-[#1d4ed8]"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 Run another analysis
@@ -156,19 +156,19 @@ export default async function AnalyzeReportPage(props: PageProps<"/analyze/[id]"
                 </div>
                 <div className="space-y-4 p-4">
                   {analysis.aiCompetitorInsights ? (
-                    <div className="rounded-md border border-blue-200 bg-blue-50 p-4">
+                    <div className="rounded-md border border-[#bcd3ff] bg-[#eff5ff] p-4">
                       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                         <div>
-                          <p className="text-xs font-medium uppercase tracking-wide text-blue-700">AI strategy</p>
-                          <h3 className="mt-2 text-sm font-semibold text-blue-950">
+                          <p className="text-xs font-medium uppercase tracking-wide text-[#173ea7]">AI strategy</p>
+                          <h3 className="mt-2 text-sm font-semibold text-[#0b1f66]">
                             Strongest: {analysis.aiCompetitorInsights.strongestCompetitor}
                           </h3>
                         </div>
-                        <span className="w-fit rounded-full bg-white px-2.5 py-1 text-xs font-medium text-blue-700 ring-1 ring-blue-200">
+                        <span className="w-fit rounded-full bg-white px-2.5 py-1 text-xs font-medium text-[#173ea7] ring-1 ring-[#bcd3ff]">
                           AI enhanced
                         </span>
                       </div>
-                      <p className="mt-3 text-sm leading-6 text-blue-900">
+                      <p className="mt-3 text-sm leading-6 text-[#173ea7]">
                         {analysis.aiCompetitorInsights.biggestPositioningGap}
                       </p>
                       <div className="mt-4 grid gap-3 md:grid-cols-3">
@@ -193,16 +193,16 @@ export default async function AnalyzeReportPage(props: PageProps<"/analyze/[id]"
                       </div>
                       <div className="mt-4 grid gap-3 md:grid-cols-2">
                         <div>
-                          <p className="text-sm font-semibold text-blue-950">Adapt</p>
-                          <ul className="mt-2 space-y-1 text-sm leading-6 text-blue-900">
+                          <p className="text-sm font-semibold text-[#0b1f66]">Adapt</p>
+                          <ul className="mt-2 space-y-1 text-sm leading-6 text-[#173ea7]">
                             {analysis.aiCompetitorInsights.adapt.map((item) => (
                               <li key={item}>- {item}</li>
                             ))}
                           </ul>
                         </div>
                         <div>
-                          <p className="text-sm font-semibold text-blue-950">Avoid</p>
-                          <ul className="mt-2 space-y-1 text-sm leading-6 text-blue-900">
+                          <p className="text-sm font-semibold text-[#0b1f66]">Avoid</p>
+                          <ul className="mt-2 space-y-1 text-sm leading-6 text-[#173ea7]">
                             {analysis.aiCompetitorInsights.avoid.map((item) => (
                               <li key={item}>- {item}</li>
                             ))}
@@ -224,7 +224,7 @@ export default async function AnalyzeReportPage(props: PageProps<"/analyze/[id]"
                           href={comparison.competitorUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:text-blue-900"
+                          className="inline-flex items-center gap-2 text-sm font-medium text-[#1d4ed8] hover:text-[#173ea7]"
                         >
                           Open
                           <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -293,7 +293,7 @@ export default async function AnalyzeReportPage(props: PageProps<"/analyze/[id]"
                 {analysis.recommendations.map((item, index) => (
                   <article key={item.title} className="p-4">
                     <div className="flex gap-3">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-slate-950 text-xs font-semibold text-white">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#2563eb] text-xs font-semibold text-white">
                         {index + 1}
                       </span>
                       <div>
@@ -342,11 +342,11 @@ export default async function AnalyzeReportPage(props: PageProps<"/analyze/[id]"
                   {visualFindings.map((finding) => (
                     <div key={`${finding.area}-${finding.finding}`} className="p-4">
                       <div className="flex items-start gap-3">
-                        <Eye className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" aria-hidden="true" />
+                        <Eye className="mt-0.5 h-4 w-4 shrink-0 text-[#2563eb]" aria-hidden="true" />
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
                             <h3 className="text-sm font-semibold text-slate-950">{finding.area}</h3>
-                            <span className="rounded-full bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700">
+                            <span className="rounded-full bg-[#eff5ff] px-2 py-1 text-xs font-medium text-[#173ea7]">
                               {finding.severity}
                             </span>
                           </div>
