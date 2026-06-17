@@ -27,6 +27,8 @@ Use Supabase for first production release:
 - Postgres tables for daily digests, review decisions, analyzer reports, and cron run logs.
 - Supabase Storage bucket for landing page screenshots.
 - Keep the current filesystem adapter for local development.
+- Run `docs/supabase-schema.sql` before setting `AIBRIEFHQ_STORAGE=supabase`.
+- Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` only in the deployment environment.
 
 ## Launch Blockers
 

@@ -1,6 +1,13 @@
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { LandingAnalysis } from "./analyzer";
+import { getStorageMode } from "../storage/config.ts";
+import {
+  deleteSupabaseLandingAnalysis,
+  listSupabaseLandingAnalyses,
+  readSupabaseLandingAnalysis,
+  saveSupabaseLandingAnalysis,
+} from "../storage/supabase.ts";
 
 const ANALYSIS_DIR = path.join(process.cwd(), "data", "landing-analyses");
 const SCREENSHOT_DIR = path.join(ANALYSIS_DIR, "screenshots");
@@ -10,6 +17,10 @@ async function ensureAnalysisDir() {
 }
 
 export async function saveLandingAnalysis(analysis: LandingAnalysis) {
+  if (getStorageMode() === "supabase") {
+    return saveSupabaseLandingAnalysis(analysis);
+  }
+
   await ensureAnalysisDir();
   const filePath = path.join(ANALYSIS_DIR, `${analysis.id}.json`);
   await writeFile(filePath, JSON.stringify(analysis, null, 2), "utf8");
@@ -30,6 +41,10 @@ export async function readLandingAnalysis(id: string) {
     return null;
   }
 
+  if (getStorageMode() === "supabase") {
+    return readSupabaseLandingAnalysis(id);
+  }
+
   await ensureAnalysisDir();
   const filePath = path.join(ANALYSIS_DIR, `${id}.json`);
 
@@ -46,6 +61,12 @@ export async function readLandingAnalysis(id: string) {
 }
 
 export async function deleteLandingAnalysis(id: string) {
+  if (getStorageMode() === "supabase") {
+    const analysis = await readSupabaseLandingAnalysis(id);
+    if (!analysis) return { deleted: false };
+    return deleteSupabaseLandingAnalysis(id);
+  }
+
   const analysis = await readLandingAnalysis(id);
 
   if (!analysis) {
@@ -80,6 +101,10 @@ export async function deleteLandingAnalysis(id: string) {
 }
 
 export async function readLandingAnalyses(limit?: number) {
+  if (getStorageMode() === "supabase") {
+    return listSupabaseLandingAnalyses(limit);
+  }
+
   await ensureAnalysisDir();
   const files = await readdir(ANALYSIS_DIR);
   const analyses = await Promise.all(

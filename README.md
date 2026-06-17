@@ -69,6 +69,10 @@ ADMIN_TOKEN=admin-review-token
 DAILY_UPDATE_HOUR=8
 DAILY_UPDATE_MINUTE=0
 ENABLE_SCREENSHOT_ANALYSIS=true
+AIBRIEFHQ_STORAGE=filesystem
+SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
+SUPABASE_STORAGE_BUCKET=aibriefhq
 ```
 
 Notes:
@@ -82,6 +86,8 @@ Notes:
 - `ADMIN_TOKEN` protects `/admin/review`. When set, open `/admin/review?token=...`.
 - `ENABLE_SCREENSHOT_ANALYSIS=true` captures URL-based analyzer screenshots with Playwright.
 - `AIBRIEFHQ_BASE_URL` is used for scripts, metadata, robots, sitemap, and social preview URLs.
+- `AIBRIEFHQ_STORAGE=supabase` switches daily digests, review decisions, and analyzer report JSON to Supabase REST storage.
+- Run `docs/supabase-schema.sql` in Supabase before enabling Supabase storage.
 
 ## Manual Update
 

@@ -1,5 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { getStorageMode } from "../storage/config.ts";
+import { readSupabaseReviewDecisions, writeSupabaseReviewDecision } from "../storage/supabase.ts";
 
 export type ReviewStatus = "pending" | "approved" | "rejected";
 
@@ -27,15 +29,27 @@ async function readReviewStore(): Promise<ReviewStore> {
 }
 
 export async function getReviewDecisions(): Promise<ReviewStore> {
+  if (getStorageMode() === "supabase") {
+    return readSupabaseReviewDecisions();
+  }
+
   return readReviewStore();
 }
 
 export async function getReviewStatus(id: string): Promise<ReviewStatus> {
-  const store = await readReviewStore();
+  const store = await getReviewDecisions();
   return store[id]?.status || "pending";
 }
 
 export async function saveReviewDecision(decision: Omit<ReviewDecision, "reviewedAt">): Promise<void> {
+  if (getStorageMode() === "supabase") {
+    await writeSupabaseReviewDecision({
+      ...decision,
+      reviewedAt: new Date().toISOString(),
+    });
+    return;
+  }
+
   const store = await readReviewStore();
   store[decision.id] = {
     ...decision,
